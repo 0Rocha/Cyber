@@ -1,0 +1,2874 @@
+{
+  "checkItems": [
+    {
+      "key": "conceito",
+      "label": "Conceito estudado"
+    },
+    {
+      "key": "exercicio",
+      "label": "Exercicio realizado"
+    },
+    {
+      "key": "lab",
+      "label": "Laboratorio realizado"
+    },
+    {
+      "key": "compreendido",
+      "label": "Conceito compreendido (explico com minhas palavras)"
+    },
+    {
+      "key": "revisao",
+      "label": "Revisao realizada"
+    }
+  ],
+  "modules": [
+    {
+      "id": "module-1",
+      "sortOrder": 1,
+      "title": "Fundamentos de TI",
+      "description": "Como o computador realmente funciona: arquivos, processos, contas e um laboratorio isolado em VM.",
+      "weeks": "1–4",
+      "hours": 20
+    },
+    {
+      "id": "module-2",
+      "sortOrder": 2,
+      "title": "Redes",
+      "description": "Do Wi-Fi de casa ate HTTP: IP, portas, DNS, NAT e ver pacotes no Wireshark — antes de qualquer scanner.",
+      "weeks": "5–12",
+      "hours": 40
+    },
+    {
+      "id": "module-3",
+      "sortOrder": 3,
+      "title": "Linux",
+      "description": "Terminal, permissoes, servicos, logs e SSH. O ambiente onde a maior parte da seguranca acontece.",
+      "weeks": "13–20",
+      "hours": 40
+    },
+    {
+      "id": "module-4",
+      "sortOrder": 4,
+      "title": "Seguranca da Informacao",
+      "description": "CIA, autenticacao, criptografia, risco, CVE/CVSS e OWASP — o vocabulario e o raciocinio da area.",
+      "weeks": "21–28",
+      "hours": 40
+    },
+    {
+      "id": "module-5",
+      "sortOrder": 5,
+      "title": "Pratica supervisionada",
+      "description": "Nmap na sua VM, analise de logs, app vulneravel local e uma ferramenta defensiva em Python.",
+      "weeks": "29–36",
+      "hours": 40
+    },
+    {
+      "id": "module-6",
+      "sortOrder": 6,
+      "title": "Orientacao de carreira",
+      "description": "Mapa das trilhas, aproveitar seu background de dev e escolher o proximo ciclo de 12 semanas.",
+      "weeks": "37–40",
+      "hours": 20
+    }
+  ],
+  "topics": [
+    {
+      "id": "camadas-pc",
+      "moduleId": "module-1",
+      "sortOrder": 1,
+      "kind": "study",
+      "title": "O computador em camadas",
+      "what": "Hardware executa instrucoes. O sistema operacional gerencia recursos. Programas pedem ao SO para ler disco, usar rede e alocar memoria. Voce nao conversa com o processador — conversa com o SO.",
+      "why": "Ataques e defesas acontecem nessas camadas. Sem esse mapa, ferramentas viram magica e voce decora comandos sem saber o que esta mudando no sistema.",
+      "needToKnow": [
+        "Hardware vs software vs sistema operacional",
+        "O SO isola programas uns dos outros (na teoria)",
+        "Quem controla o SO controla a maquina"
+      ],
+      "practice": "Escreva, em 8 linhas, o caminho de um clique em um site: teclado → processo do navegador → SO → rede. Nao precisa estar perfeito — precisa ser seu.",
+      "objective": "Explicar o que o sistema operacional faz e por que um programa nao acessa o disco sozinho.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "arquivos",
+      "moduleId": "module-1",
+      "sortOrder": 2,
+      "kind": "study",
+      "title": "Arquivos, pastas e o que o SO guarda",
+      "what": "Arquivo e dado no disco com um nome e um caminho. Pasta e um container. Extensao (.exe, .txt, .ps1) e uma dica, nao uma garantia. O SO decide quem pode ler, escrever ou executar.",
+      "why": "Malware e um arquivo ate ser executado. Logs, credenciais e evidencias tambem sao arquivos. Saber onde o Windows guarda coisas e o primeiro passo de investigacao.",
+      "needToKnow": [
+        "Caminho absoluto vs relativo",
+        "Pastas de usuario vs pastas de sistema",
+        "Ocultos e extensoes — ligue a visao de extensoes no Explorer"
+      ],
+      "practice": "No Explorer, ative 'extensoes de nome de arquivo'. Navegue ate sua pasta de usuario e anote 5 pastas do sistema que voce reconhece. Nao apague nada.",
+      "objective": "Localizar um arquivo pelo caminho e dizer se ele pertence ao usuario ou ao sistema.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "processos",
+      "moduleId": "module-1",
+      "sortOrder": 3,
+      "kind": "study",
+      "title": "Processos: o que esta rodando agora",
+      "what": "Programa e o arquivo no disco. Processo e esse programa em execucao: tem PID, usa CPU e memoria, abre arquivos e herda as permissoes de quem o iniciou. Matar o processo nao apaga o programa.",
+      "why": "No SOC, a pergunta classica e: o que esta rodando, com quais permissoes, e isso e esperado? Mineradores, reverse shells e software legítimo todos aparecem como processos.",
+      "needToKnow": [
+        "Programa vs processo vs servico",
+        "PID",
+        "CPU vs memoria",
+        "Usuario dono do processo"
+      ],
+      "practice": "Ctrl+Shift+Esc → Processos. Liste 10 itens. Classifique: eu abri / sistema / nao reconheco. Pesquise os desconhecidos. Anote o que mais usa memoria.",
+      "objective": "Olhar o Gerenciador de Tarefas e explicar o que um processo provavelmente faz.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "contas-windows",
+      "moduleId": "module-1",
+      "sortOrder": 4,
+      "kind": "study",
+      "title": "Contas, privilegios e o principio do menor privilegio",
+      "what": "Uma conta e uma identidade no SO. Administrador pode quase tudo. Usuario padrao e limitado de proposito. Privilegio e o que a conta tem permissao de fazer — nao e 'ser importante'.",
+      "why": "A maior parte dos incidentes piora porque o usuario do dia a dia e admin. Malware herda o poder de quem clicou. Seguranca comeca por nao viver como administrador.",
+      "needToKnow": [
+        "Conta local vs conta Microsoft (o suficiente)",
+        "Administrador vs usuario padrao",
+        "UAC: o que aquele popup realmente pede",
+        "Menor privilegio: usar so o poder necessario"
+      ],
+      "practice": "Crie um usuario padrao de teste. Faca login nele. Tente instalar um programa e alterar a hora do sistema. Anote o que foi bloqueado.",
+      "objective": "Usar o Windows do dia a dia sem ser admin e explicar por que isso reduz impacto.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "virtualizacao",
+      "moduleId": "module-1",
+      "sortOrder": 5,
+      "kind": "study",
+      "title": "Virtualizacao: o laboratorio seguro",
+      "what": "Uma VM e um computador falso dentro do real: tem disco, rede e SO proprios. Host e a sua maquina. Guest e a VM. Snapshot e uma foto do estado para voltar atras. Isolamento e o ponto — nao e invulnerabilidade.",
+      "why": "Tudo que for laboratorio de seguranca mora aqui. Sem VM, a tentacao e testar na maquina do trabalho ou na rede de casa de forma insegura. Voce nao instala Kali hoje. Primeiro, o hypervisor.",
+      "needToKnow": [
+        "Host, guest, snapshot",
+        "NAT vs rede interna (conceito; detalhe na fase 2)",
+        "Por que nao praticar no SO principal"
+      ],
+      "practice": "Instale VirtualBox ou ative Hyper-V. Crie uma VM Ubuntu Desktop, faca o login e tire um snapshot chamado 'limpo'. Nao instale ferramentas ofensivas.",
+      "objective": "Subir uma VM, usa-la e restaurar um snapshot sem medo de quebrar o host.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "o-que-e-rede",
+      "moduleId": "module-2",
+      "sortOrder": 6,
+      "kind": "study",
+      "title": "O que e uma rede (a partir da sua casa)",
+      "what": "Rede e um acordo para dois dispositivos trocarem dados. Na casa: dispositivos → roteador → internet. IP local identifica na LAN. IP publico identifica sua casa para o mundo. O roteador faz a ponte.",
+      "why": "Quase todo incidente atravessa uma rede. Se voce nao sabe o caminho do seu notebook ate um site, nao vai entender firewall, VPN, captura de trafego nem um scan.",
+      "needToKnow": [
+        "LAN vs internet",
+        "IP local vs IP publico",
+        "Gateway padrao (geralmente o roteador)",
+        "DNS como 'agenda de telefones' (detalhe depois)"
+      ],
+      "practice": "No PowerShell: ipconfig /all. Anote IPv4, mascara, gateway e DNS. Compare com o painel do roteador, se tiver acesso. Pesquise 'meu IP publico' so para ver a diferenca — nao compartilhe o resultado.",
+      "objective": "Desenhar a rede da sua casa em uma folha: dispositivos, roteador, IP local e IP publico.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "osi-tcpip",
+      "moduleId": "module-2",
+      "sortOrder": 7,
+      "kind": "study",
+      "title": "OSI e TCP/IP: um mapa, nao um mantra",
+      "what": "Modelos de camadas existem para gente conversar sobre 'em que nivel o problema esta'. OSI tem 7 camadas. TCP/IP, na pratica, tem 4. HTTP nao substitui TCP — senta em cima. IP nao substitui o cabo — senta em cima.",
+      "why": "Quando um site 'nao abre', o diagnostico muda se o problema e DNS (nome), TCP (porta), IP (rota) ou fisico (Wi-Fi). Ferramentas de seguranca atuam em camadas diferentes.",
+      "needToKnow": [
+        "Ideia de encapsulamento: dados viram pacote, que vira quadro",
+        "Onde ficam HTTP, TCP/UDP, IP e Wi-Fi/Ethernet",
+        "Nao precisa decorar todas as PDUs na primeira passada"
+      ],
+      "practice": "Desenhe um envelope: carta (HTTP) → envelope TCP (porta) → endereco IP → caminhao Ethernet. Classifique: ping, HTTPS, cabo, DNS.",
+      "objective": "Dizer em que camada vive um problema ('nao resolve o nome' vs 'a porta esta fechada').",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "ipv4",
+      "moduleId": "module-2",
+      "sortOrder": 8,
+      "kind": "study",
+      "title": "IPv4, mascara e enderecamento",
+      "what": "IPv4 e um endereco de 32 bits escrito em 4 octetos. A mascara diz qual parte e rede e qual e host. Faixas privadas (10, 172.16–31, 192.168) nao trafegam na internet pura — o NAT cuida disso depois.",
+      "why": "Regras de firewall, segmentacao e 'essa maquina e da mesma rede?' dependem disso. Sem mascara, um IP e so um numero.",
+      "needToKnow": [
+        "O que /24, /16 e /8 significam na pratica",
+        "Faixas privadas vs publicas",
+        "Gateway como 'saida da rede'",
+        "Broadcast no nivel conceitual"
+      ],
+      "practice": "Dado 192.168.10.42/24, escreva: endereco de rede, primeiro host, ultimo host, gateway tipico. Repita com 10.0.0.5/16. Confira com uma calculadora so depois de tentar.",
+      "objective": "Olhar IP + mascara e dizer se dois hosts estao na mesma rede.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "subnetting",
+      "moduleId": "module-2",
+      "sortOrder": 9,
+      "kind": "study",
+      "title": "Subnetting pratico (sem tortura binaria)",
+      "what": "Subnettar e fatiar uma rede grande em redes menores. Menos hosts por fatia = menos 'todo mundo fala com todo mundo'. /24 ≈ 254 hosts. /25 ≈ 126. /26 ≈ 62. O binario existe; nesta fase, a tabela e suficiente.",
+      "why": "Segmentacao e controle de dano. Servidor, convidados e cameras nao deveriam viver no mesmo /24 aberto. Em cloud e em pentest, 'qual a subnet' e pergunta constante.",
+      "needToKnow": [
+        "Por que quebrar redes (seguranca e organizacao)",
+        "Relacao mascara × quantidade de hosts (tabela)",
+        "Ainda nao precisa projetar supernets"
+      ],
+      "practice": "Sua LAN de casa cabe em /24? Conte dispositivos. Proponha: rede de lab (VMs) separada da rede de streaming. So no papel.",
+      "objective": "Escolher /24 ou /25 para um cenario simples e justificar.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "tcp-udp-portas",
+      "moduleId": "module-2",
+      "sortOrder": 10,
+      "kind": "study",
+      "title": "TCP, UDP e portas",
+      "what": "IP chega na maquina. A porta chega no servico. TCP confirma entrega (handshake SYN, SYN-ACK, ACK). UDP e 'enviar e torcer' — DNS e video usam muito. Porta 443 nao e 'HTTPS magico': e o numero onde um servico escuta.",
+      "why": "Firewall filtra porta. Nmap pergunta porta. Exploit e servico atras de porta. Sem isso, Nmap e uma lista colorida sem significado — e por isso ele so entra na fase 5.",
+      "needToKnow": [
+        "IP = predio, porta = apartamento",
+        "TCP vs UDP em uma frase",
+        "Portas bem conhecidas: 22, 53, 80, 443, 3389, 445",
+        "Listening vs conexao estabelecida"
+      ],
+      "practice": "Resource Monitor → Rede → Portas de escuta (ou Get-NetTCPConnection no PowerShell). Anote 5 portas LISTENING e o processo dono. Nao escaneie nada alem da sua maquina.",
+      "objective": "Ver uma porta aberta e dizer: protocolo, servico provavel, processo.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "dns",
+      "moduleId": "module-2",
+      "sortOrder": 11,
+      "kind": "study",
+      "title": "DNS: o nome que vira IP",
+      "what": "Voce digita um nome. O resolvedor pergunta a cadeia DNS ate obter um IP. Sem DNS, a internet 'quebra' mesmo com rede ok. DNS tambem e usado por malware (buscar comando) e por defesas (bloquear dominios).",
+      "why": "Phishing, tunneling, sinkhole e a maior parte dos logs de proxy giram em torno de nomes. Se o DNS mente, o usuario vai ao lugar errado — inclusive com HTTPS.",
+      "needToKnow": [
+        "Nome → IP",
+        "Cache local vs consulta",
+        "Registro A (o essencial); CNAME como apelido",
+        "O que acontece se o DNS for o do atacante (conceito)"
+      ],
+      "practice": "Resolve-DnsName example.com e Resolve-DnsName -Type A google.com. Troque o DNS da VM para 1.1.1.1, teste de novo, volte atras. Capture a ideia, nao a marca.",
+      "objective": "Explicar uma falha 'o site nao abre' que na verdade e DNS.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "dhcp-nat",
+      "moduleId": "module-2",
+      "sortOrder": 12,
+      "kind": "study",
+      "title": "DHCP e NAT",
+      "what": "DHCP empresta IP, mascara, gateway e DNS automaticamente. NAT no roteador faz varios IPs privados sairem como um IP publico. De fora, o mundo ve o roteador — nao o seu notebook.",
+      "why": "Sem NAT, a historia de 'escanear a internet e achar meu PC' muda. Sem DHCP, laboratorio vira IP manual. Entender NAT evita achar que um IP privado e alcancavel do mundo.",
+      "needToKnow": [
+        "O que o DHCP entrega",
+        "Por que 192.168.x.x nao e roteavel na internet",
+        "Port forwarding como excecao (e por que e perigoso em casa)"
+      ],
+      "practice": "Desenhe: notebook (IP privado) → NAT → IP publico → site. Marque onde um firewall de casa costuma bloquear entrada.",
+      "objective": "Explicar por que um servidor web na sua VM NAT nao aparece na internet por padrao.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "http-https",
+      "moduleId": "module-2",
+      "sortOrder": 13,
+      "kind": "study",
+      "title": "HTTP e HTTPS",
+      "what": "HTTP e texto estruturado: metodo, caminho, headers, corpo, status. GET pede. POST envia. 200 ok, 403 proibido, 404 nao achou, 500 o servidor quebrou. HTTPS e HTTP dentro de um tunel TLS — criptografa o caminho, nao torna o site 'seguro' por magica.",
+      "why": "AppSec, cookies roubados, tokens em header, phishing e a maior parte das APIs vivem aqui. Voce ja 'vibe-coda' apps: agora vai ver o que o navegador realmente manda.",
+      "needToKnow": [
+        "Metodos GET e POST",
+        "Status 2xx / 3xx / 4xx / 5xx no essencial",
+        "Headers Host, User-Agent, Cookie, Authorization",
+        "TLS protege transito, nao logica da aplicacao"
+      ],
+      "practice": "Abra o DevTools (F12) → Rede. Visite um site legitimo. Clique em um documento. Anote metodo, status, Host e se e HTTPS. Nao tente burlar nada.",
+      "objective": "Ler uma requisicao no DevTools e apontar metodo, URL, status e se houve cookie.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "firewall-vpn",
+      "moduleId": "module-2",
+      "sortOrder": 14,
+      "kind": "study",
+      "title": "Firewall e VPN (conceitos)",
+      "what": "Firewall decide permitir ou negar com base em origem, destino, porta e direcao. VPN cria um tunel criptografado ate outro ponto — util para privacidade de transito e acesso remoto, nao e antivirus e nao torna sites seguros.",
+      "why": "Regras ruins explicam a maior parte dos 'esta aberto na internet'. VPN mal entendida gera falsa sensacao de seguranca. Em Blue Team, o firewall e fonte de log; em redes, e controle.",
+      "needToKnow": [
+        "Allow/deny, inbound vs outbound",
+        "Default deny como ideia saudavel",
+        "O que a VPN esconde e o que nao esconde (destino ainda e visivel para o provedor da VPN)"
+      ],
+      "practice": "Windows Defender Firewall → regras de entrada. Encontre 3 regras habilitadas. Anote porta e programa. Nao desabilite o firewall.",
+      "objective": "Ler uma regra e traduzir: quem pode falar com o que, em qual porta.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "wireshark",
+      "moduleId": "module-2",
+      "sortOrder": 15,
+      "kind": "study",
+      "title": "Wireshark: ver o trafego",
+      "what": "Wireshark registra pacotes na interface que voce escolheu. Filtros (dns, http, tcp.port == 53) separam o ruído. Voce nao 'hacks' com ele — voce observa. Criptografia HTTPS impede ler o conteudo; ainda da para ver IPs, portas e SNI em muitos casos.",
+      "why": "E a ponte entre teoria de redes e evidencia. Incidente, lab e 'por que o DNS falhou' ficam visiveis. E a primeira ferramenta de analise de verdade neste plano.",
+      "needToKnow": [
+        "O que e uma captura",
+        "Capturar so a interface da VM",
+        "Filtros dns e http",
+        "Tres colunas: origem, destino, info"
+      ],
+      "practice": "Na VM, capture enquanto faz um nslookup. Pare. Filtro dns. Abra um pacote e ache a pergunta e a resposta. Salve o arquivo .pcap no seu diario de lab.",
+      "objective": "Capturar DNS da propria VM e apontar a query e o IP respondido.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "por-que-linux",
+      "moduleId": "module-3",
+      "sortOrder": 16,
+      "kind": "study",
+      "title": "Por que Linux em cybersecurity",
+      "what": "Servidores, containers, ferramentas de lab e boa parte da nuvem sao Linux. O terminal nao e elitismo: e a forma precisa de ver processos, logs e rede sem clicar em 12 menus.",
+      "why": "SOC, pentest, AppSec e cloud todos esbarram em Linux. Pular esta fase e ficar refem de GUI e de tutoriais de ferramentas.",
+      "needToKnow": [
+        "Linux e um SO, distro e um 'sabor' (Ubuntu neste plano)",
+        "Root e o superusuario — nao viva como root",
+        "Tudo e arquivo (ideia suficiente)"
+      ],
+      "practice": "Suba Ubuntu Server na VM (segunda maquina, se quiser Desktop + Server). Login, `whoami`, `uname -a`, `pwd`. Snapshot 'linux-limpo'.",
+      "objective": "Ligar, logar e nao ter medo do prompt.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "terminal",
+      "moduleId": "module-3",
+      "sortOrder": 17,
+      "kind": "study",
+      "title": "Terminal: navegacao e leitura",
+      "what": "`pwd`, `ls`, `cd`, `cat`, `less`, `man`. Voce se move, lista, le. Tab completa. Seta sobe historico. Erro 'permission denied' e informacao, nao insulto.",
+      "why": "Toda investigacao em servidor comeca por 'onde estou e o que tem aqui'. Sem navegacao, logs e configs sao inacessiveis.",
+      "needToKnow": [
+        "Caminho / (raiz) vs ~ (home)",
+        "ls -l (vamos interpretar na aula de permissao)",
+        "man comando / comando --help"
+      ],
+      "practice": "A partir de ~, va ate /var e /etc, liste, volte. Leia /etc/hostname com cat. Use less em um arquivo maior e saia com q.",
+      "objective": "Chegar em qualquer pasta conhecida e ler um arquivo de texto sem GUI.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "permissoes-linux",
+      "moduleId": "module-3",
+      "sortOrder": 18,
+      "kind": "study",
+      "title": "Sistema de arquivos e permissoes",
+      "what": "rwx para dono, grupo e outros. r ler, w escrever, x executar (em pasta, x e 'entrar'). 777 e 'todo mundo tudo' — quase sempre errado. Root ignora muitas dessas regras; por isso root e perigoso.",
+      "why": "Web shells, credenciais legiveis e servicos inseguros quase sempre sao permissao errada. Em incidente, 'quem podia ler este arquivo?' e pergunta de ouro.",
+      "needToKnow": [
+        "Ler ls -l: tipo, rwx, dono, grupo",
+        "chmod e chown no essencial (sua pasta, nao /etc no chute)",
+        "Por que 777 em pasta web e um convite"
+      ],
+      "practice": "Crie ~/lab-perm, um arquivo e teste chmod 600 vs 644 vs 755. Em outro usuario (proxima aula) voce vera a diferenca. Anote o ls -l de cada um.",
+      "objective": "Traduzir um ls -l em frase humana: quem pode ler, gravar, executar.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "usuarios-grupos",
+      "moduleId": "module-3",
+      "sortOrder": 19,
+      "kind": "study",
+      "title": "Usuarios, grupos e sudo",
+      "what": "Cada processo roda como um usuario. Grupos agrupam permissoes. sudo e 'virar root por um comando', com auditoria. Criar usuario de servico sem shell e um habito saudavel — depois.",
+      "why": "Comprometimento de um usuario comum e grave; de root e jogo acabado. SSH, logs e hardening comecam aqui.",
+      "needToKnow": [
+        "adduser / id / groups",
+        "sudo vs login root",
+        "/etc/passwd no nivel: nome e UID, senha nao fica ai em texto"
+      ],
+      "practice": "Crie usuario labuser, coloque no grupo sudo se o lab pedir, faca su - labuser, rode id. Volte. Nao compartilhe senhas entre host e guest iguais as suas reais.",
+      "objective": "Criar um usuario, entender com que identidade voce esta logado e quando sudo e necessario.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "servicos-linux",
+      "moduleId": "module-3",
+      "sortOrder": 20,
+      "kind": "study",
+      "title": "Processos e servicos (systemd)",
+      "what": "ps e top mostram o agora. systemd (systemctl) gerencia servicos que devem estar de pe: ssh, nginx, etc. Um servico habilitado sobe no boot. Desabilitado nao.",
+      "why": "Persistencia de malware e 'servico no boot'. Em defesa, 'esse servico deveria existir?' e o equivalente Linux do Gerenciador de Tarefas.",
+      "needToKnow": [
+        "ps aux | less e top (sair com q)",
+        "systemctl status/start/stop — so em servicos do lab",
+        "PID de novo, agora no Linux"
+      ],
+      "practice": "systemctl status ssh ou sshd. ps aux | head. Identifique o processo do seu shell. Nao pare servicos que voce nao subiu de proposito.",
+      "objective": "Dizer se um servico esta ativo e achar o processo correspondente.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "logs-linux",
+      "moduleId": "module-3",
+      "sortOrder": 21,
+      "kind": "study",
+      "title": "Logs: o diario da maquina",
+      "what": "Logs sao linhas com tempo, origem e mensagem. journalctl fala com o systemd. /var/log/auth.log (ou journal) registra logins e sudo. Log nao mente sobre o que o software decidiu registrar — mas pode ser apagado se o atacante for root.",
+      "why": "Blue Team e DFIR comem log. Sem isto, SIEM e dashboard bonito. Voce vai gerar falhas de login de proposito no lab para ter o que ler.",
+      "needToKnow": [
+        "Onde olhar primeiro: journalctl -xe e auth",
+        "Timestamp, usuario, fonte",
+        "grep como peneira (conceito + 3 usos)"
+      ],
+      "practice": "Falhe um login SSH de proposito (da sua maquina para a VM). Depois, no servidor, encontre a linha da falha. Copie 3 linhas para o diario.",
+      "objective": "Achar um evento de autenticacao que voce mesmo gerou.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "ssh",
+      "moduleId": "module-3",
+      "sortOrder": 22,
+      "kind": "study",
+      "title": "SSH: administracao remota",
+      "what": "SSH e um canal criptografado para terminal remoto. Senha funciona e e fraca se a senha for fraca. Chave publica/privada e o padrao profissional. Porta 22 e o padrao — conhecido, nao 'secreto'.",
+      "why": "Quase todo servidor se administra assim. Brute force em SSH e ruido eterno em logs. Chave + sem root login e hardening basico.",
+      "needToKnow": [
+        "ssh usuario@ip",
+        "Ideia de par de chaves (privada fica com voce, nunca no Git)",
+        "known_hosts no essencial"
+      ],
+      "practice": "Do Windows (Terminal) ou da VM Desktop, conecte na VM Server por IP da rede host-only/NAT. Gere uma chave so para o lab e configure. Snapshot depois.",
+      "objective": "Entrar na VM por SSH com chave e sair sem deixar a privada exposta.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "net-tools-linux",
+      "moduleId": "module-3",
+      "sortOrder": 23,
+      "kind": "study",
+      "title": "Ferramentas de rede no Linux",
+      "what": "`ip a` (enderecos), `ss -tulpn` (portas abertas — sucessor de netstat), `curl` (HTTP no terminal), `dig`/`nslookup` (DNS), `ping`. Internamente, perguntam ao kernel ou mandam pacotes. Nao sao Nmap.",
+      "why": "Antes de scanner, voce inspeciona a propria caixa. 'O que esta escutando aqui?' e habilidade de hardening e de incidente.",
+      "needToKnow": [
+        "Ler ip a: interface, IP, UP/DOWN",
+        "Ler ss: LISTEN vs ESTAB",
+        "curl -I para ver headers HTTP"
+      ],
+      "practice": "Na VM: ip a, ss -tulpn, curl -I https://example.com. Anote interfaces e portas LISTEN. Compare com o que voce instalou.",
+      "objective": "Inventariar IP e portas de escuta da sua VM sem ferramenta ofensiva.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "bash",
+      "moduleId": "module-3",
+      "sortOrder": 24,
+      "kind": "study",
+      "title": "Bash do dia a dia (nao programacao pesada)",
+      "what": "Redirecionar saida (> e >>), encadear (|), variaveis simples, um for que itera arquivos. Historico e alias. Voce nao esta formando um programador Bash — esta formando alguem que nao copia comando sem ler.",
+      "why": "Automacao de coleta de log, repetir diagnostico e sobreviver em servidor sem GUI. Na fase 5 o Python assume o que for analise.",
+      "needToKnow": [
+        "comando > arquivo e comando | grep texto",
+        "echo $HOME",
+        "Nao rodar curl | sudo bash de sites aleatorios"
+      ],
+      "practice": "ss -tulpn > ~/ports.txt e grep LISTEN ~/ports.txt. Escreva um comentario no diario explicando cada simbolo que usou.",
+      "objective": "Salvar a saida de um comando e filtrar linhas sem copiar a tela na mao.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "cia",
+      "moduleId": "module-4",
+      "sortOrder": 25,
+      "kind": "study",
+      "title": "Triade CIA e o vocabulario da area",
+      "what": "Confidencialidade: quem nao deve, nao le. Integridade: ninguem altera sem autorizacao (ou voce percebe). Disponibilidade: o servico esta la quando precisa. Seguranca e equilibrio — nao e 'o maximo de cadeado'.",
+      "why": "Todo controle (MFA, backup, hash, WAF) mapeia para um desses eixos. Relatorios, GRC e priorizacao de patch usam essa lingua.",
+      "needToKnow": [
+        "CIA em uma frase cada",
+        "Exemplo de falha em cada eixo",
+        "Dado vs sistema vs identidade (intuicao)"
+      ],
+      "practice": "Pegue 3 noticias de incidente (resumo publico). Classifique o dano principal: C, I ou A. Escreva uma linha de justificativa.",
+      "objective": "Ouvir um incidente e classificar o impacto em C, I ou A sem travar.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "authn-authz",
+      "moduleId": "module-4",
+      "sortOrder": 26,
+      "kind": "study",
+      "title": "Autenticacao e autorizacao",
+      "what": "Autenticacao: provar quem e (senha, chave, MFA). Autorizacao: o que pode fazer depois. Sessao e o 'crachá temporario' pos-login. MFA adiciona um segundo fator — nao e 'duas senhas iguais'.",
+      "why": "A maioria das brechas reais e credencial, sessao ou permissao excessiva — nao zero-day. Como dev, voce ja colocou login em app; agora o modelo fica explicito.",
+      "needToKnow": [
+        "Algo que voce sabe / tem / e",
+        "Por que MFA reduz (nao zera) risco de senha vazada",
+        "Privilegio excessivo como falha de autorizacao"
+      ],
+      "practice": "Ative MFA numa conta pessoal importante. No papel, modele um app de notas: quem autentica, quem pode ler nota de quem.",
+      "objective": "Separar 'provar identidade' de 'ter permissao' em qualquer sistema que voce usar.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "criptografia",
+      "moduleId": "module-4",
+      "sortOrder": 27,
+      "kind": "study",
+      "title": "Criptografia o suficiente para o trabalho",
+      "what": "Simetrica: a mesma chave fecha e abre (rapida). Assimetrica: par publico/privado (troca de chaves, assinatura). HTTPS usa os dois. Criptografar nao autentica o usuario sozinho e nao corrige SQL injection.",
+      "why": "Voce precisa julgar 'isso viaja em claro?', 'posso confiar neste certificado?' e 'essa chave privada vazou?'. Nao precisa implementar AES.",
+      "needToKnow": [
+        "Em transito vs em repouso",
+        "Certificado HTTPS: identidade do site + chave",
+        "Chave privada e segredo; publica nao e"
+      ],
+      "practice": "No navegador, abra o cadeado de um site HTTPS. Anote emissor e validade. Compare com um aviso de certificado invalido (nao ignore avisos em sites reais).",
+      "objective": "Explicar o que o cadeado garante e o que ele nao garante.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "hashing",
+      "moduleId": "module-4",
+      "sortOrder": 28,
+      "kind": "study",
+      "title": "Hashing e senhas",
+      "what": "Hash e digital unidirecional do dado. Mesmo input, mesmo hash. Nao da para 'desfazer'. Senhas devem ser guardadas como hash lento (bcrypt/argon2 na vida real) + salt. MD5 de senha e peche historico.",
+      "why": "Vazamento de banco nao deveria revelar senhas em claro. Integridade de arquivo (ISO, evidencia) usa hash. Forca bruta tenta palpites e compara hashes — por isso senha fraca cai.",
+      "needToKnow": [
+        "Hash ≠ criptografia (nao ha chave para reverter)",
+        "Salt: dois iguais nao geram o mesmo hash no banco",
+        "Por que complexidade e comprimento importam"
+      ],
+      "practice": "No Python da VM, gere sha256 de uma frase SUA. Mude uma letra e veja o hash mudar. Opcional avancado: crie um hash seu e use John/Hashcat SOMENTE nesse hash, na VM, para ver uma senha fraca cair. Nunca em hash de terceiros.",
+      "objective": "Explicar por que 'descriptografar o hash' e a pergunta errada e por que senha curta e inviavel.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "risco",
+      "moduleId": "module-4",
+      "sortOrder": 29,
+      "kind": "study",
+      "title": "Ameaca, vulnerabilidade e risco",
+      "what": "Vulnerabilidade e fraqueza. Ameaca e quem/o que pode explorar. Risco e combinacao de probabilidade e impacto no seu contexto. CVE e um identificador, nao um veredito de panico.",
+      "why": "Patch infinito nao existe. Priorizar e o trabalho. GRC formaliza isso; SOC e AppSec vivem isso mesmo sem o nome.",
+      "needToKnow": [
+        "As tres definicoes acima, decoradas com exemplos seus",
+        "Controle reduz risco; nao existe risco zero",
+        "Ativo: o que voce esta protegendo"
+      ],
+      "practice": "Modele o risco de 'VM de lab com snapshot antigo' e 'senha de email reutilizada'. Impacto, probabilidade, um controle para cada.",
+      "objective": "Parar de tratar toda falha como igual e justificar prioridade em uma frase.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "cve-cvss",
+      "moduleId": "module-4",
+      "sortOrder": 30,
+      "kind": "study",
+      "title": "CVE e CVSS",
+      "what": "CVE identifica publicamente uma falha. CVSS tenta pontuar gravidade (0–10) com vetor: rede vs local, complexidade, impacto. 9.8 na internet nao e o mesmo que 9.8 em ferramenta interna desligada.",
+      "why": "Boletins, scanners e 'temos que parar a producao?' usam isso. Voce precisa ler um CVE e traduzir para o seu ambiente — inclusive 'nao nos afeta'.",
+      "needToKnow": [
+        "Onde ler um CVE (NVD, resumo do vendor)",
+        "CVSS alto ≠ exploravel agora no seu SO",
+        "CPE/produto afetado no essencial"
+      ],
+      "practice": "Abra um CVE famoso antigo (ex.: um de Log4j, so leitura). Anote produto, versao, vetor de acesso e se SUA maquina tem esse software. Provavelmente nao.",
+      "objective": "Ler um CVE e decidir 'afeta meu lab / nao afeta' com evidencia.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "owasp",
+      "moduleId": "module-4",
+      "sortOrder": 31,
+      "kind": "study",
+      "title": "OWASP: o mapa da aplicacao",
+      "what": "OWASP Top 10 e uma lista de classes de risco em apps web — injecao, autenticacao quebrada, XSS, controle de acesso, etc. Nao e um tutorial de ataque. E um checklist de 'onde apps costumam falhar'.",
+      "why": "Seu background de dev e vantagem aqui. AppSec e, para muita gente com seu perfil, a transicao mais natural depois da base. Voce precisa do mapa antes do laboratorio da fase 5.",
+      "needToKnow": [
+        "Que o Top 10 muda com o tempo; as classes importam mais que o numero",
+        "Injecao, XSS, auth, acesso, criptografia falha — em linguagem de impacto",
+        "Nao precisa reproduzir exploits"
+      ],
+      "practice": "Escolha 5 itens do Top 10 atual. Para cada um, escreva: o que o usuario malicioso conseguiria (impacto) e o que o dev deveria ter feito (controle). Sem payload.",
+      "objective": "Ouvir 'esta app tem XSS' e explicar o risco em portugues, nao em jargao.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "endpoints",
+      "moduleId": "module-4",
+      "sortOrder": 32,
+      "kind": "study",
+      "title": "Seguranca de endpoints",
+      "what": "Endpoint e o dispositivo (PC, notebook). Controles: atualizacao, conta menos privilegiada, firewall local, antimalware, criptografia de disco, backup. E chato e e o que impede a maioria dos incidentes reais de casa/PME.",
+      "why": "SOC ve alerta de EDR. Ransomware entra em endpoint. Sua higiene pessoal e treino para politica corporativa depois.",
+      "needToKnow": [
+        "Patch como reducao de superficie",
+        "Backup 3-2-1 no essencial",
+        "BitLocker/criptografia de disco: confidencialidade se o notebook some"
+      ],
+      "practice": "Checklist no seu Windows: atualizacoes em dia, usuario diario nao admin, firewall on, backup de documentos do lab. Documente o que faltava.",
+      "objective": "Endurecer o proprio PC com 5 controles e explicar o porquê de cada um.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "etica-lab",
+      "moduleId": "module-5",
+      "sortOrder": 33,
+      "kind": "study",
+      "title": "Etica, autorizacao e higiene de laboratorio",
+      "what": "Sem autorizacao explicita, escanear ou atacar sistema de terceiros e crime em muitos paises — inclusive 'so para ver'. Laboratorio: suas VMs, CTF, apps de treino. Escopo escrito, mesmo quando o escopo e voce mesmo.",
+      "why": "Carreira em seguranca morre no primeiro 'teste' no Wi-Fi do cafe ou no site da empresa. Profissionalismo comeca antes da ferramenta.",
+      "needToKnow": [
+        "Autorizacao, escopo, evidencia, nao-destruicao",
+        "Rede da VM isolada para labs",
+        "Nunca misturar credenciais reais no lab"
+      ],
+      "practice": "Escreva um 'rules of engagement' de uma pagina para o seu lab: o que pode, o que nao pode, como guardar .pcaps e prints.",
+      "objective": "Recusar, por principio, qualquer teste fora de lab/CTF/autorizacao escrita.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "nmap",
+      "moduleId": "module-5",
+      "sortOrder": 34,
+      "kind": "study",
+      "title": "Nmap: descobrir servicos (depois da teoria)",
+      "what": "Nmap pergunta a portas de um alvo: aberta, fechada ou filtrada. Por baixo, manda pacotes TCP/UDP e interpreta respostas — o handshake e o firewall que voce ja estudou. Nao e 'hackar'. E inventario.",
+      "why": "Atacante e defensor ambos precisam saber o que esta exposto. Voce so aponta Nmap para VMs suas. Escanear a internet, o trabalho ou o vizinho nao faz parte deste plano.",
+      "needToKnow": [
+        "Porta/servico/processo (fase 2 e 3)",
+        "TCP vs filtrado por firewall",
+        "Alvo = IP da VM de lab"
+      ],
+      "practice": "Da VM atacante de lab, nmap na VM Ubuntu Server (IP da rede interna). Observe 22/80 se existirem. Compare com ss -tulpn no alvo. Anote divergencias.",
+      "objective": "Explicar cada linha do resultado com a teoria de portas — nao decorar flags.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "analise-logs",
+      "moduleId": "module-5",
+      "sortOrder": 35,
+      "kind": "study",
+      "title": "Analise de logs como investigacao",
+      "what": "Voce formula hipotese ('alguem tentou SSH?'), busca evidencia no tempo, correlaciona IP/usuario, e conclui com o que sabe vs o que nao sabe. Falso positivo existe. Log incompleto existe.",
+      "why": "Trabalho de SOC nivel 1 e isto, oito horas por dia, com um SIEM por cima. A ferramenta muda; o raciocinio nao.",
+      "needToKnow": [
+        "Linha do tempo",
+        "Falhas vs sucessos de login",
+        "Nao apagar logs para 'limpar o lab' no meio da investigacao"
+      ],
+      "practice": "Gere 10 falhas de SSH + 1 sucesso seu. Monte uma timeline de 8 linhas: hora, evento, interpretacao. Entregue como se fosse um ticket.",
+      "objective": "Escrever um mini-relatorio de incidente com evidencia, nao com achismo.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "lab-web",
+      "moduleId": "module-5",
+      "sortOrder": 36,
+      "kind": "study",
+      "title": "Aplicacao web vulneravel (identificacao)",
+      "what": "OWASP Juice Shop (ou DVWA) e um app feito para ser inseguro, no seu localhost. Objetivo: identificar classes do Top 10 com o scoreboard oficial e documentar impacto. Nao e treino para atacar sites reais.",
+      "why": "Fecha o ciclo HTTP + OWASP + seu lado dev. Voce aprende a descrever falha como analista: titulo, evidencia, impacto, recomendacao.",
+      "needToKnow": [
+        "HTTP e sessao (fase 2 e 4)",
+        "Top 10 em linguagem de impacto",
+        "Escopo: somente localhost/VM"
+      ],
+      "practice": "Suba Juice Shop localmente. Como usuario, explore. Use o scoreboard oficial do proprio app para orientar. Escreva 3 achados no formato de ticket. Sem publicar exploits.",
+      "objective": "Entregar tres achados compreensiveis para um dev, com recomendacao de correção.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "python-defesa",
+      "moduleId": "module-5",
+      "sortOrder": 37,
+      "kind": "study",
+      "title": "Python curto para defesa",
+      "what": "Ler um arquivo de log, contar linhas que casam com um padrao, imprimir os IPs mais frequentes. Voce ja e iniciante em programacao — aqui e leitura de texto + dicionario, nao framework.",
+      "why": "SOC e AppSec automatizam o chato. Uma ferramenta sua no Git, mesmo pequena, e portfolio. Nao e malware, nao e scanner de internet.",
+      "needToKnow": [
+        "Abrir arquivo, loop, if, dict",
+        "Nao hardcodar senhas",
+        "Entrada = arquivo seu de lab"
+      ],
+      "practice": "Script que le auth.log (copia) e conta Falhas por IP. Rode na VM. Commit no repositorio de estudos, sem dados pessoais reais.",
+      "objective": "Mostrar um script seu que responde uma pergunta de investigacao.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "incidente",
+      "moduleId": "module-5",
+      "sortOrder": 38,
+      "kind": "study",
+      "title": "Simulacao de incidente (voce gera, voce investiga)",
+      "what": "Prepare, detecte, contenha (isolamento da VM), erradique (voltar snapshot se for o cenario), recupere, documente. NIST 1-2-3-4 em versao caseira. Sem teatro de APT.",
+      "why": "IR e processo. Ferramenta vem depois. Voce treina calma e escrita — o que entrevistas de SOC pedem.",
+      "needToKnow": [
+        "As fases em uma frase cada",
+        "Quando snapshot e recuperacao vs quando e evidencia (neste lab, voce decide no RoE)"
+      ],
+      "practice": "Cenario: 50 falhas SSH de um IP da rede de lab. Voce 'detecta' no log, 'contem' bloqueando no ufw da VM, documenta e restaura ordem. Tudo na VM.",
+      "objective": "Seguir um playbook de uma pagina e sair com relatorio, nao com panico.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "mapa-trilhas",
+      "moduleId": "module-6",
+      "sortOrder": 39,
+      "kind": "study",
+      "title": "Mapa das especializacoes",
+      "what": "Blue/SOC: detectar e responder. Red/pentest: encontrar falhas com autorizacao. AppSec: construir software que resiste. Cloud: identidade, configuracao, shared responsibility. DFIR: evidencia. GRC: risco e norma. Malware: binarios. Redes: desenho e controle.",
+      "why": "Formacao geral termina quando voce escolhe o proximo ciclo. Escolher cedo demais (semana 1) gera ferramenta sem base. Escolher nunca gera eterno tutorial.",
+      "needToKnow": [
+        "Um dia tipico de cada trilha, em 3 bullets",
+        "Qual exige mais programacao / mais redes / mais processo"
+      ],
+      "practice": "Marque 1–2 trilhas. Escreva por que combinam com voce (dev + 5h/semana) e o que ainda falta da base.",
+      "objective": "Escolher uma trilha primaria sem fantasiar o dia a dia.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "blue-intro",
+      "moduleId": "module-6",
+      "sortOrder": 40,
+      "kind": "study",
+      "title": "Blue Team / SOC — visao honesta",
+      "what": "Alertas, triagem, escalar ou fechar, documentar. SIEM agrega logs. EDR no endpoint. Muito e repetivel; o bom e padrao mental, nao 'hackar de volta'.",
+      "why": "Primeiro emprego em cyber frequentemente e SOC L1 ou suporte com seguranca. Porta de entrada realista para transicao.",
+      "needToKnow": [
+        "Falso positivo",
+        "Severidade vs urgencia",
+        "Handoff: o que o L2 precisa ler no seu ticket"
+      ],
+      "practice": "Pegue seu relatorio da fase 5 e reescreva como alerta de SOC: titulo, severidade, evidencia, proxima acao, se escala.",
+      "objective": "Redigir um ticket que outro analista consiga continuar.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "red-intro",
+      "moduleId": "module-6",
+      "sortOrder": 41,
+      "kind": "study",
+      "title": "Red Team / Pentest — visao etica",
+      "what": "Trabalho ofensivo profissional e contrato, escopo, regras, relatorio e correcao. Laboratorio e CTF sao treino. Nao e filme e nao comeca em Metasploit na semana 2.",
+      "why": "Muita gente quer pentest. O mercado junior pede base (redes, Linux, web) e etica visivel. Ferramenta avancada vem num plano seguinte, ainda so em lab autorizado.",
+      "needToKnow": [
+        "Escopo e autorizacao pesam mais que tool",
+        "Relatorio e o produto",
+        "Voce ainda nao esta 'pronto para pentest pago' — e isso e normal"
+      ],
+      "practice": "Leia um relatorio publico de bug bounty (resumo). Anote estrutura: resumo, impacto, evidencia, fix. Sem reproduzir o ataque.",
+      "objective": "Descrever pentest como processo de risco, nao como arsenal.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "appsec-cloud",
+      "moduleId": "module-6",
+      "sortOrder": 42,
+      "kind": "study",
+      "title": "AppSec e Cloud — encaixe com o seu perfil",
+      "what": "AppSec: ameaca no design, review, dependencia, auth correta. Cloud: identidade (IAM), exposicao publica, responsabilidade compartilhada (nuvem cuida do metal; voce cuida do que configura).",
+      "why": "Voce ja constroi software com IA. Quem entende HTTP, auth e OWASP vira ponte entre dev e seguranca — perfil procurado. Cloud entra quando a base existir; nao e semana 1.",
+      "needToKnow": [
+        "Shared responsibility em uma analogia",
+        "Segredo no codigo / .env no Git como falha classica",
+        "Sua vantagem: ler codigo e conversar com devs"
+      ],
+      "practice": "Abra um projeto seu. Liste 5 riscos: segredo commitado, auth, HTTPS, dependencia, permissao de banco. So lista e mitigacao. Sem atacar nada.",
+      "objective": "Fazer um review de seguranca raso de um app seu, em uma pagina.",
+      "estimatedMinutes": 60
+    },
+    {
+      "id": "carreira",
+      "moduleId": "module-6",
+      "sortOrder": 43,
+      "kind": "study",
+      "title": "Portfolio, certificacao e transicao",
+      "what": "Portfolio: diarios de lab, projetos deste plano, script de logs, relatorios. Certificacao (Security+ ou equivalente) e opcional e vem DEPOIS da base — nao substitui laboratorio. LinkedIn conta historia de transicao, nao de 'hacker'.",
+      "why": "Com 5h/semana, consistencia vence sprint. Recrutador junior olha: etica, fundamentos, escrita, lab. Nao olha lista de 40 tools.",
+      "needToKnow": [
+        "Tres pecas de portfolio deste plano",
+        "Security+ como marco posterior, nao pre-requisito da semana 1",
+        "Proximo ciclo: 12 semanas na trilha escolhida"
+      ],
+      "practice": "Monte pasta /cyber-diario com indice. Escreva um 'sobre mim' de 8 linhas honesto: iniciante com base X, objetivo Y. Nao invente experiencia.",
+      "objective": "Sair com artefatos mostraveis e um plano de 12 semanas, nao so com cursos assistidos.",
+      "estimatedMinutes": 60
+    }
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "moduleId": "module-1",
+      "sortOrder": 1001,
+      "kind": "project",
+      "title": "Inventario da estacao e da VM",
+      "what": "Provar que voce enxerga o SO como um sistema: contas, processos, disco e isolamento.",
+      "why": "Um documento de 2–4 paginas que outra pessoa seguiria para entender o seu lab.",
+      "needToKnow": [
+        "Windows do dia a dia + 1 VM Ubuntu com snapshot",
+        "Usuario padrao de teste",
+        "Diario em texto"
+      ],
+      "practice": "Listar usuarios e quem e admin\nTop 10 processos por memoria e o que sao\nMapa de pastas do usuario vs sistema\nDocumentar hypervisor, VM e snapshot 'limpo'\nRegra pessoal: nao navegar o dia a dia como admin",
+      "objective": "Ha snapshot restauravel\nVoce explica processo vs programa\nVoce nao precisa ser admin para o uso diario",
+      "estimatedMinutes": 300,
+      "projectGoal": "Provar que voce enxerga o SO como um sistema: contas, processos, disco e isolamento.",
+      "projectRequirements": [
+        "Windows do dia a dia + 1 VM Ubuntu com snapshot",
+        "Usuario padrao de teste",
+        "Diario em texto"
+      ],
+      "projectSteps": [
+        "Listar usuarios e quem e admin",
+        "Top 10 processos por memoria e o que sao",
+        "Mapa de pastas do usuario vs sistema",
+        "Documentar hypervisor, VM e snapshot 'limpo'",
+        "Regra pessoal: nao navegar o dia a dia como admin"
+      ],
+      "projectExpected": "Um documento de 2–4 paginas que outra pessoa seguiria para entender o seu lab.",
+      "projectDoneWhen": [
+        "Ha snapshot restauravel",
+        "Voce explica processo vs programa",
+        "Voce nao precisa ser admin para o uso diario"
+      ]
+    },
+    {
+      "id": "p2",
+      "moduleId": "module-2",
+      "sortOrder": 1002,
+      "kind": "project",
+      "title": "Rede virtual documentada + captura DNS",
+      "what": "Mostrar o caminho dos pacotes na sua topologia, nao um print colorido.",
+      "why": "Diagrama + .pcap pequeno + texto ligando teoria de camadas ao que se ve.",
+      "needToKnow": [
+        "Pelo menos host + 1 VM (ideal: 2 VMs)",
+        "Wireshark na VM",
+        "Diagrama"
+      ],
+      "practice": "Anotar IPs, mascara, gateway, DNS\nClassificar NAT vs rede interna\nCapturar uma consulta DNS gerada por voce\nMarcar no diagrama onde o firewall de casa bloqueia entrada\nExplicar uma porta LISTENING do host",
+      "objective": "Um pacote DNS e explicado linha a linha no essencial\nVoce distingue IP privado de publico\nNmap ainda nao foi usado — e isso e acerto",
+      "estimatedMinutes": 300,
+      "projectGoal": "Mostrar o caminho dos pacotes na sua topologia, nao um print colorido.",
+      "projectRequirements": [
+        "Pelo menos host + 1 VM (ideal: 2 VMs)",
+        "Wireshark na VM",
+        "Diagrama"
+      ],
+      "projectSteps": [
+        "Anotar IPs, mascara, gateway, DNS",
+        "Classificar NAT vs rede interna",
+        "Capturar uma consulta DNS gerada por voce",
+        "Marcar no diagrama onde o firewall de casa bloqueia entrada",
+        "Explicar uma porta LISTENING do host"
+      ],
+      "projectExpected": "Diagrama + .pcap pequeno + texto ligando teoria de camadas ao que se ve.",
+      "projectDoneWhen": [
+        "Um pacote DNS e explicado linha a linha no essencial",
+        "Voce distingue IP privado de publico",
+        "Nmap ainda nao foi usado — e isso e acerto"
+      ]
+    },
+    {
+      "id": "p3",
+      "moduleId": "module-3",
+      "sortOrder": 1003,
+      "kind": "project",
+      "title": "Ubuntu Server utilizavel de verdade",
+      "what": "Administrar um Linux minimo como junior de infraestrutura o faria no primeiro dia.",
+      "why": "Runbook de 2 paginas: como entrar, o que esta aberto, onde olhar log.",
+      "needToKnow": [
+        "VM Server",
+        "Usuario nao-root",
+        "SSH por chave",
+        "ufw"
+      ],
+      "practice": "Usuarios e sudo conscientes\nSSH so com chave; privada fora do Git\nInventario ss + ip a\nLog de um login seu e de uma falha gerada\nufw: deny incoming, allow SSH da rede de lab",
+      "objective": "Entrada por chave funciona\nVoce traduz ls -l\nVoce acha evento de auth que gerou",
+      "estimatedMinutes": 300,
+      "projectGoal": "Administrar um Linux minimo como junior de infraestrutura o faria no primeiro dia.",
+      "projectRequirements": [
+        "VM Server",
+        "Usuario nao-root",
+        "SSH por chave",
+        "ufw"
+      ],
+      "projectSteps": [
+        "Usuarios e sudo conscientes",
+        "SSH so com chave; privada fora do Git",
+        "Inventario ss + ip a",
+        "Log de um login seu e de uma falha gerada",
+        "ufw: deny incoming, allow SSH da rede de lab"
+      ],
+      "projectExpected": "Runbook de 2 paginas: como entrar, o que esta aberto, onde olhar log.",
+      "projectDoneWhen": [
+        "Entrada por chave funciona",
+        "Voce traduz ls -l",
+        "Voce acha evento de auth que gerou"
+      ]
+    },
+    {
+      "id": "p4",
+      "moduleId": "module-4",
+      "sortOrder": 1004,
+      "kind": "project",
+      "title": "Politica pessoal + threat model raso",
+      "what": "Usar o vocabulario da area em algo que e seu — nao em slide.",
+      "why": "Pacote que mistura higiene, risco e aplicacao.",
+      "needToKnow": [
+        "Um app seu (mesmo simples)",
+        "Conta com MFA",
+        "Leitura de 1 CVE"
+      ],
+      "practice": "Politica: senha, MFA, backup, admin\nThreat model de 1 pagina do app\n5 classes OWASP em impacto + controle\nCVE: afeta / nao afeta com evidencia\nPrint do certificado HTTPS explicado",
+      "objective": "Authn ≠ authz no texto\nRisco priorizado, nao lista de medo\nOWASP sem payloads",
+      "estimatedMinutes": 300,
+      "projectGoal": "Usar o vocabulario da area em algo que e seu — nao em slide.",
+      "projectRequirements": [
+        "Um app seu (mesmo simples)",
+        "Conta com MFA",
+        "Leitura de 1 CVE"
+      ],
+      "projectSteps": [
+        "Politica: senha, MFA, backup, admin",
+        "Threat model de 1 pagina do app",
+        "5 classes OWASP em impacto + controle",
+        "CVE: afeta / nao afeta com evidencia",
+        "Print do certificado HTTPS explicado"
+      ],
+      "projectExpected": "Pacote que mistura higiene, risco e aplicacao.",
+      "projectDoneWhen": [
+        "Authn ≠ authz no texto",
+        "Risco priorizado, nao lista de medo",
+        "OWASP sem payloads"
+      ]
+    },
+    {
+      "id": "p5",
+      "moduleId": "module-5",
+      "sortOrder": 1005,
+      "kind": "project",
+      "title": "Pacote de analista junior",
+      "what": "Juntar inventario, investigacao, achado web e automacao — o retrato da formacao geral.",
+      "why": "Pasta de portfolio com README etico na frente.",
+      "needToKnow": [
+        "RoE assinado",
+        "Duas VMs",
+        "Juice Shop local",
+        "Python 3"
+      ],
+      "practice": "Scan Nmap so no IP de lab, comparado com ss\nTicket de falhas SSH com timeline\n3 achados Juice Shop no formato de correção\nScript de contagem de falhas por IP\nIR caseiro com playbook",
+      "objective": "Nada apontou para rede de terceiros\nAchados sao compreensiveis para um dev\nO script roda na copia do log",
+      "estimatedMinutes": 300,
+      "projectGoal": "Juntar inventario, investigacao, achado web e automacao — o retrato da formacao geral.",
+      "projectRequirements": [
+        "RoE assinado",
+        "Duas VMs",
+        "Juice Shop local",
+        "Python 3"
+      ],
+      "projectSteps": [
+        "Scan Nmap so no IP de lab, comparado com ss",
+        "Ticket de falhas SSH com timeline",
+        "3 achados Juice Shop no formato de correção",
+        "Script de contagem de falhas por IP",
+        "IR caseiro com playbook"
+      ],
+      "projectExpected": "Pasta de portfolio com README etico na frente.",
+      "projectDoneWhen": [
+        "Nada apontou para rede de terceiros",
+        "Achados sao compreensiveis para um dev",
+        "O script roda na copia do log"
+      ]
+    },
+    {
+      "id": "p6",
+      "moduleId": "module-6",
+      "sortOrder": 1006,
+      "kind": "project",
+      "title": "Capstone e plano dos proximos 12 semanas",
+      "what": "Encerrar a formacao geral com escolha, nao com mais um curso introdutorio.",
+      "why": "Um destino claro: SOC, AppSec ou outra trilha — com lacunas nomeadas.",
+      "needToKnow": [
+        "Artefatos das fases 1–5",
+        "3 vagas lidas com honestidade"
+      ],
+      "practice": "Selecionar 4 evidencias (diagrama, ticket, achado, script)\nEscolher trilha primaria\nEscrever plano de 12 semanas dessa trilha (5h/semana)\nSobre mim de 8 linhas verdadeiro\nDecidir se Security+ entra no proximo ciclo ou no seguinte",
+      "objective": "A escolha cita o seu perfil de dev\nO plano de 12 semanas tem labs, nao so videos\nVoce sabe o que ainda nao e",
+      "estimatedMinutes": 300,
+      "projectGoal": "Encerrar a formacao geral com escolha, nao com mais um curso introdutorio.",
+      "projectRequirements": [
+        "Artefatos das fases 1–5",
+        "3 vagas lidas com honestidade"
+      ],
+      "projectSteps": [
+        "Selecionar 4 evidencias (diagrama, ticket, achado, script)",
+        "Escolher trilha primaria",
+        "Escrever plano de 12 semanas dessa trilha (5h/semana)",
+        "Sobre mim de 8 linhas verdadeiro",
+        "Decidir se Security+ entra no proximo ciclo ou no seguinte"
+      ],
+      "projectExpected": "Um destino claro: SOC, AppSec ou outra trilha — com lacunas nomeadas.",
+      "projectDoneWhen": [
+        "A escolha cita o seu perfil de dev",
+        "O plano de 12 semanas tem labs, nao so videos",
+        "Voce sabe o que ainda nao e"
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "phase": 1,
+      "title": "O computador como sistema",
+      "sessions": [
+        {
+          "id": "w1s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "20 min: programa vs processo vs arquivo. 40 min: Gerenciador de Tarefas — 10 processos classificados."
+        },
+        {
+          "id": "w1s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "15 min: caminhos e extensoes. 45 min: Explorer com extensoes visiveis; mapa da pasta do usuario."
+        },
+        {
+          "id": "w1s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "20 min: admin vs usuario padrao e UAC. 40 min: criar usuario de teste (ainda sem instalar VM)."
+        },
+        {
+          "id": "w1s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "10 min: por que laboratorio isolado. 50 min: instalar VirtualBox ou ativar Hyper-V. Sem Kali. Sem guest ainda se o tempo apertar — complete na sessao 5."
+        },
+        {
+          "id": "w1s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Revisao + 8 perguntas curtas. Escreva com suas palavras as 3 diferencas (arquivo/programa/processo)."
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "phase": 1,
+      "title": "Controle e privilegio no Windows",
+      "sessions": [
+        {
+          "id": "w2s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "NTFS: ler/escrever/executar. Veja propriedades de uma pasta sua vs uma de sistema (so olhar)."
+        },
+        {
+          "id": "w2s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Servicos: o que e um servico. services.msc — documente 5 nomes e se voce reconhece."
+        },
+        {
+          "id": "w2s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "O que sobe no boot (Gestor de tarefas → Inicializar). Desabilite so o que voce instalou e nao precisa."
+        },
+        {
+          "id": "w2s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Lab de privilegio: login no usuario padrao; tente instalar app e mudar hora. Anote bloqueios."
+        },
+        {
+          "id": "w2s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Desafio: uma pagina 'inventario de servicos'. Revisao do menor privilegio."
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "phase": 1,
+      "title": "Primeira VM",
+      "sessions": [
+        {
+          "id": "w3s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Host, guest, snapshot, NAT. Desenhe no papel. Nao pule o desenho."
+        },
+        {
+          "id": "w3s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Criar VM Ubuntu Desktop, instalar, login. Se nao acabar, a sessao 3 existe."
+        },
+        {
+          "id": "w3s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Usar a VM como usuario: arquivos, navegador, atualizacoes. Snapshot 'limpo'."
+        },
+        {
+          "id": "w3s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Quebre algo bobo (mude o wallpaper, crie arquivos). Restaure o snapshot. Confirme o isolamento."
+        },
+        {
+          "id": "w3s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Revisao: por que o lab nunca e o Windows do trabalho. Mini teste oral (grave um audio de 3 min se quiser)."
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "phase": 1,
+      "title": "Projeto 1 e gate",
+      "sessions": [
+        {
+          "id": "w4s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Projeto: inventario do host — usuarios, discos, processos top 10."
+        },
+        {
+          "id": "w4s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Projeto: inventario da VM e politica pessoal 'nao sou admin no dia a dia'."
+        },
+        {
+          "id": "w4s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Diario em Markdown: o que aprendeu, o que ainda e confuso."
+        },
+        {
+          "id": "w4s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Avaliacao da fase 1 (perguntas no canvas). Sem cola."
+        },
+        {
+          "id": "w4s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Corrija lacunas. Gate: so avance se explicar processo, privilegio e snapshot."
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "phase": 2,
+      "title": "Sua rede de casa",
+      "sessions": [
+        {
+          "id": "w5s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "LAN, roteador, IP local vs publico. Desenho a mao."
+        },
+        {
+          "id": "w5s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "MAC vs IP. ipconfig /all — anote tudo."
+        },
+        {
+          "id": "w5s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "ping 8.8.8.8 vs ping um nome. Interprete sucesso/falha (rede vs DNS)."
+        },
+        {
+          "id": "w5s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "tracert para um site. So observe saltos — sem scanner."
+        },
+        {
+          "id": "w5s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Desafio: explicar um 'nao tenho internet' em 3 hipoteses (Wi-Fi, DHCP, DNS)."
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "phase": 2,
+      "title": "OSI e TCP/IP",
+      "sessions": [
+        {
+          "id": "w6s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Camadas como mapa. Analogia da carta. Sem decorar PDU ainda."
+        },
+        {
+          "id": "w6s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Onde HTTP, TCP, IP e Ethernet sentam. 10 exemplos para classificar."
+        },
+        {
+          "id": "w6s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Encapsulamento desenhado 3 vezes (vai ficar menos estranho)."
+        },
+        {
+          "id": "w6s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Diagnostico: 'nome nao resolve' vs 'porta recusa' vs 'sem cabo'."
+        },
+        {
+          "id": "w6s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Quiz de 10 itens. Refaca os erros no mesmo dia."
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "phase": 2,
+      "title": "IPv4 e mascara",
+      "sessions": [
+        {
+          "id": "w7s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Estrutura IPv4 e faixas privadas. Decore 10/8, 172.16/12, 192.168/16 como faixas, nao como magia."
+        },
+        {
+          "id": "w7s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "/24 /16 /8 na pratica. Tabela de hosts. Sem binario obrigatorio."
+        },
+        {
+          "id": "w7s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "12 exercicios: mesma rede ou nao? Tente antes da calculadora."
+        },
+        {
+          "id": "w7s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Lab: IPs da VM e do host. Estao na mesma subnet? Por que NAT complica isso."
+        },
+        {
+          "id": "w7s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Revisao + subnetting lite: /24 vs /25 so com tabela."
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "phase": 2,
+      "title": "TCP, UDP e portas",
+      "sessions": [
+        {
+          "id": "w8s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Porta como apartamento. Lista 22 53 80 443 3389 445 — o que escuta la."
+        },
+        {
+          "id": "w8s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "TCP handshake em 3 desenhos. Por que 'filtrado' existe (firewall)."
+        },
+        {
+          "id": "w8s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "UDP vs TCP: 8 servicos para classificar."
+        },
+        {
+          "id": "w8s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Lab: portas LISTENING no Windows. Relacione processo. Sem Nmap."
+        },
+        {
+          "id": "w8s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Desafio: dado um netstat, explique 5 linhas."
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "phase": 2,
+      "title": "DNS, DHCP e NAT",
+      "sessions": [
+        {
+          "id": "w9s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "DNS nome→IP. Resolve-DnsName. Cache vs consulta."
+        },
+        {
+          "id": "w9s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "DHCP: o que sua maquina ganhou no ipconfig e de quem."
+        },
+        {
+          "id": "w9s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "NAT desenhado 5 vezes. Por que 192.168 nao e alcancavel da rua."
+        },
+        {
+          "id": "w9s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Lab DNS na VM + desenho completo da casa."
+        },
+        {
+          "id": "w9s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Quiz integrado DNS/DHCP/NAT. Corrija erros."
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "phase": 2,
+      "title": "HTTP e HTTPS",
+      "sessions": [
+        {
+          "id": "w10s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Request/response, GET/POST, status principais."
+        },
+        {
+          "id": "w10s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Headers Host, User-Agent, Cookie. O que e sessao em uma frase."
+        },
+        {
+          "id": "w10s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "TLS: cadeado. O que garante / nao garante."
+        },
+        {
+          "id": "w10s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "DevTools → Rede em site legitimo. Anote 1 request completo."
+        },
+        {
+          "id": "w10s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Ler um request impresso (do seu lab) e explicar cada linha."
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "phase": 2,
+      "title": "Firewall, VPN e Wireshark",
+      "sessions": [
+        {
+          "id": "w11s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Regras allow/deny. Olhar 3 regras do Windows Firewall. Nao desligar."
+        },
+        {
+          "id": "w11s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "VPN: tunel, o que esconde, o que nao. Sem propaganda de produto."
+        },
+        {
+          "id": "w11s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Instalar Wireshark na VM. Captura de teste, parar, salvar."
+        },
+        {
+          "id": "w11s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Filtro dns enquanto nslookup. Achar query e resposta."
+        },
+        {
+          "id": "w11s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Revisao da fase 2. Lista do que ainda e confuso — vira semana 12."
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "phase": 2,
+      "title": "Projeto 2 e gate",
+      "sessions": [
+        {
+          "id": "w12s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Duas VMs ou host+VM. Documentar IPs, NAT, DNS."
+        },
+        {
+          "id": "w12s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Captura DNS+HTTPS (metadados). Explicar o que e visivel."
+        },
+        {
+          "id": "w12s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Diagrama da rede de lab + legendas de porta."
+        },
+        {
+          "id": "w12s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Avaliacao fase 2."
+        },
+        {
+          "id": "w12s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Gate: explicar porta, NAT e um pacote DNS. Se falhar, repita semanas 8–11."
+        }
+      ]
+    },
+    {
+      "week": 13,
+      "phase": 3,
+      "title": "Linux: chegar no prompt",
+      "sessions": [
+        {
+          "id": "w13s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Por que Linux. Root. Distro Ubuntu neste plano."
+        },
+        {
+          "id": "w13s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Instalar Ubuntu Server na VM. Snapshot."
+        },
+        {
+          "id": "w13s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "pwd ls cd man. Navegue / /home /etc /var."
+        },
+        {
+          "id": "w13s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "cat less hostname. Permission denied como dado."
+        },
+        {
+          "id": "w13s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "OverTheWire Bandit 0–2 (legal, feito para isto) OU repetir navegacao se Bandit for demais."
+        }
+      ]
+    },
+    {
+      "week": 14,
+      "phase": 3,
+      "title": "Permissoes",
+      "sessions": [
+        {
+          "id": "w14s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Ler ls -l linha a linha."
+        },
+        {
+          "id": "w14s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "chmod 600 644 755 na sua pasta. Anote."
+        },
+        {
+          "id": "w14s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Por que 777 e ruim. Exemplos de impacto, sem exploit."
+        },
+        {
+          "id": "w14s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Bandit 3–5 ou exercicios equivalentes de permissao."
+        },
+        {
+          "id": "w14s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Traduzir 8 linhas de ls -l para portugues."
+        }
+      ]
+    },
+    {
+      "week": 15,
+      "phase": 3,
+      "title": "Usuarios e sudo",
+      "sessions": [
+        {
+          "id": "w15s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "id whoami adduser groups."
+        },
+        {
+          "id": "w15s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Criar labuser. su. sudo -l."
+        },
+        {
+          "id": "w15s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "/etc/passwd como lista de contas (sem obsessao)."
+        },
+        {
+          "id": "w15s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Politica: sem login root direto. Usuario diario sem sudo se possivel no Desktop."
+        },
+        {
+          "id": "w15s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Quiz usuarios + corrigir um ls -l que envolve grupo."
+        }
+      ]
+    },
+    {
+      "week": 16,
+      "phase": 3,
+      "title": "Processos e systemd",
+      "sessions": [
+        {
+          "id": "w16s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "ps aux e top. Achar o bash."
+        },
+        {
+          "id": "w16s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "systemctl status. O que enabled significa."
+        },
+        {
+          "id": "w16s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Relacionar servico ↔ processo ↔ porta (ss)."
+        },
+        {
+          "id": "w16s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Nao pare sshd. Documente 5 unidades systemd que reconhece."
+        },
+        {
+          "id": "w16s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Desafio: 'este servico deveria estar no boot?' para 5 itens."
+        }
+      ]
+    },
+    {
+      "week": 17,
+      "phase": 3,
+      "title": "Logs",
+      "sessions": [
+        {
+          "id": "w17s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "journalctl -xe. Anatomia de uma linha."
+        },
+        {
+          "id": "w17s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "auth / sudo logs. grep Failed / Accepted."
+        },
+        {
+          "id": "w17s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Gere falhas de login de proposito. Ache-as."
+        },
+        {
+          "id": "w17s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Timeline de 6 eventos gerados por voce."
+        },
+        {
+          "id": "w17s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Revisao de logs. Copie evidencias para o diario (sem senhas)."
+        }
+      ]
+    },
+    {
+      "week": 18,
+      "phase": 3,
+      "title": "SSH",
+      "sessions": [
+        {
+          "id": "w18s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Modelo cliente-servidor. Porta 22. O que a criptografia cobre."
+        },
+        {
+          "id": "w18s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Conectar por senha uma ultima vez (lab). Depois gerar chave."
+        },
+        {
+          "id": "w18s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "authorized_keys. Permissao 600 na privada. Nunca no Git."
+        },
+        {
+          "id": "w18s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Login so com chave. Documente o procedimento."
+        },
+        {
+          "id": "w18s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Revisao SSH + 'o que aparece no log quando eu entro'."
+        }
+      ]
+    },
+    {
+      "week": 19,
+      "phase": 3,
+      "title": "Rede no Linux e bash utilitario",
+      "sessions": [
+        {
+          "id": "w19s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "ip a e ss -tulpn. Inventario."
+        },
+        {
+          "id": "w19s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "curl -I e dig. HTTP e DNS no terminal."
+        },
+        {
+          "id": "w19s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "> >> | grep. Salve portas em arquivo."
+        },
+        {
+          "id": "w19s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Bandit mais 2 niveis OU script de 5 linhas no diario."
+        },
+        {
+          "id": "w19s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Mini teste: 6 comandos para diagnosticar 'nao conecta'."
+        }
+      ]
+    },
+    {
+      "week": 20,
+      "phase": 3,
+      "title": "Projeto 3 e gate",
+      "sessions": [
+        {
+          "id": "w20s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Servidor: usuarios, sudo, chave SSH."
+        },
+        {
+          "id": "w20s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "ufw: default deny incoming, allow 22 da sua rede de lab."
+        },
+        {
+          "id": "w20s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Documentar logs de um dia de uso + ss."
+        },
+        {
+          "id": "w20s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Avaliacao fase 3."
+        },
+        {
+          "id": "w20s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Gate: ls -l, achar falha SSH no log, SSH com chave. Senao, semanas 14–18."
+        }
+      ]
+    },
+    {
+      "week": 21,
+      "phase": 4,
+      "title": "CIA e autenticacao",
+      "sessions": [
+        {
+          "id": "w21s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "CIA com 3 noticias publicas classificadas."
+        },
+        {
+          "id": "w21s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Authn vs authz. Modele um app de notas."
+        },
+        {
+          "id": "w21s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "MFA: ative em uma conta real importante."
+        },
+        {
+          "id": "w21s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Sessao/cookie em linguagem HTTP (revisao fase 2)."
+        },
+        {
+          "id": "w21s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Quiz CIA + auth. Corrija no diario."
+        }
+      ]
+    },
+    {
+      "week": 22,
+      "phase": 4,
+      "title": "Criptografia e hashing",
+      "sessions": [
+        {
+          "id": "w22s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Simetrica vs assimetrica. HTTPS usa os dois — analogia so."
+        },
+        {
+          "id": "w22s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Inspecionar certificado de um site. Emissor, validade."
+        },
+        {
+          "id": "w22s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Hash sha256 no Python da VM. Mude uma letra."
+        },
+        {
+          "id": "w22s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Salt e senhas. Opcional: John so no hash que VOCE gerou."
+        },
+        {
+          "id": "w22s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Explicar cadeado vs hash de senha em um audio de 4 min."
+        }
+      ]
+    },
+    {
+      "week": 23,
+      "phase": 4,
+      "title": "Risco",
+      "sessions": [
+        {
+          "id": "w23s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Ameaca, vulnerabilidade, risco, ativo, controle."
+        },
+        {
+          "id": "w23s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Dois modelos de risco do seu lab e do seu email."
+        },
+        {
+          "id": "w23s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Priorizar 5 'falhas' ficticias de uma PME. Justifique."
+        },
+        {
+          "id": "w23s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Risco residual: o que sobra depois do controle."
+        },
+        {
+          "id": "w23s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Revisao. Sem avancar se ainda trata tudo como critico."
+        }
+      ]
+    },
+    {
+      "week": 24,
+      "phase": 4,
+      "title": "CVE e CVSS",
+      "sessions": [
+        {
+          "id": "w24s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Anatomia de um CVE no NVD. So leitura."
+        },
+        {
+          "id": "w24s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "CVSS: o que o numero tenta dizer. Limitacoes."
+        },
+        {
+          "id": "w24s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "CVE antigo famoso: afeta seu lab? Evidencia sim/nao."
+        },
+        {
+          "id": "w24s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Segundo CVE, desta vez de um software que voce usa."
+        },
+        {
+          "id": "w24s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Mini briefing: 10 linhas para um 'chefe' ficticio."
+        }
+      ]
+    },
+    {
+      "week": 25,
+      "phase": 4,
+      "title": "OWASP em linguagem de impacto",
+      "sessions": [
+        {
+          "id": "w25s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Top 10 atual: leitura guiada das classes, nao de exploits."
+        },
+        {
+          "id": "w25s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Injecao e XSS: impacto e controle. Sem payload."
+        },
+        {
+          "id": "w25s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Auth e controle de acesso: ligue com a semana 21."
+        },
+        {
+          "id": "w25s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Revise um app seu (codigo) e marque 3 classes possiveis."
+        },
+        {
+          "id": "w25s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Quiz OWASP: dado um sintoma, qual classe?"
+        }
+      ]
+    },
+    {
+      "week": 26,
+      "phase": 4,
+      "title": "Endpoints e higiene",
+      "sessions": [
+        {
+          "id": "w26s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Superficie: patch, software que voce nem usa."
+        },
+        {
+          "id": "w26s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Backup 3-2-1 aplicado aos seus estudos (nao precisa de fita)."
+        },
+        {
+          "id": "w26s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Firewall local + usuario nao admin (reforco fase 1)."
+        },
+        {
+          "id": "w26s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Criptografia de disco: BitLocker se disponivel, senao documente o gap."
+        },
+        {
+          "id": "w26s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Checklist de 10 itens no seu PC. Antes/depois."
+        }
+      ]
+    },
+    {
+      "week": 27,
+      "phase": 4,
+      "title": "Integrar a fase 4",
+      "sessions": [
+        {
+          "id": "w27s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Mapa: cada controle das semanas 21–26 em C, I ou A."
+        },
+        {
+          "id": "w27s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Ameaca modelada de um app seu em 1 pagina."
+        },
+        {
+          "id": "w27s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Ler um boletim de vendor. Traduza para acao (ou inacao)."
+        },
+        {
+          "id": "w27s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Buracos: o que voce ainda nao explica bem."
+        },
+        {
+          "id": "w27s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Simulado curto da avaliacao."
+        }
+      ]
+    },
+    {
+      "week": 28,
+      "phase": 4,
+      "title": "Projeto 4 e gate",
+      "sessions": [
+        {
+          "id": "w28s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Politica pessoal de senha/MFA/backup (1 pagina)."
+        },
+        {
+          "id": "w28s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Threat model do app de notas + 5 OWASP."
+        },
+        {
+          "id": "w28s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Demo de hash + certificado HTTPS documentados."
+        },
+        {
+          "id": "w28s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Avaliacao fase 4."
+        },
+        {
+          "id": "w28s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Gate: CIA, authn/authz, CVE 'afeta/nao afeta'. Senao, 21–24."
+        }
+      ]
+    },
+    {
+      "week": 29,
+      "phase": 5,
+      "title": "Etica e RoE do lab",
+      "sessions": [
+        {
+          "id": "w29s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Lei e etica em linguagem clara. Sem teste em terceiros."
+        },
+        {
+          "id": "w29s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Escrever RoE de 1 pagina do seu lab."
+        },
+        {
+          "id": "w29s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Rede interna so de VMs. Confirme que Nmap nao aponta para o gateway da rua."
+        },
+        {
+          "id": "w29s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Higiene: snapshots, credenciais ficticias, pasta de evidencias."
+        },
+        {
+          "id": "w29s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Assine o RoE (sim, voce mesmo). Sem isto, nao ha fase 5."
+        }
+      ]
+    },
+    {
+      "week": 30,
+      "phase": 5,
+      "title": "Nmap no alvo certo",
+      "sessions": [
+        {
+          "id": "w30s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "O que o Nmap pergunta. Relacione ao handshake e ao ss."
+        },
+        {
+          "id": "w30s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Scan da VM Server a partir da VM Desktop. IP interno."
+        },
+        {
+          "id": "w30s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Compare resultado com ss -tulpn. Explique open/closed/filtered."
+        },
+        {
+          "id": "w30s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Abra um servico de lab (ex.: python -m http.server) e veja a porta nascer no scan. Feche depois."
+        },
+        {
+          "id": "w30s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Relatorio: 1 pagina, sem flags decoradas sem explicacao."
+        }
+      ]
+    },
+    {
+      "week": 31,
+      "phase": 5,
+      "title": "Logs como ticket",
+      "sessions": [
+        {
+          "id": "w31s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Hipotese → busca → evidencia → conclusao."
+        },
+        {
+          "id": "w31s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Gere 10 falhas SSH + 1 sucesso. Colete."
+        },
+        {
+          "id": "w31s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Timeline. IPs. Usuario."
+        },
+        {
+          "id": "w31s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Escreva o ticket. Um colega ficticio precisa continuar."
+        },
+        {
+          "id": "w31s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Revisao: o que voce assumiu sem evidencia?"
+        }
+      ]
+    },
+    {
+      "week": 32,
+      "phase": 5,
+      "title": "Juice Shop — identificar",
+      "sessions": [
+        {
+          "id": "w32s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Subir Juice Shop local. Conta de estudo. Scoreboard oficial."
+        },
+        {
+          "id": "w32s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Explorar como usuario. Anotar comportamentos estranhos."
+        },
+        {
+          "id": "w32s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Mapear 2 classes OWASP que o app admite no scoreboard. Sem guia de exploit externo."
+        },
+        {
+          "id": "w32s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Escrever achado 1: titulo, evidencia, impacto, fix."
+        },
+        {
+          "id": "w32s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Achado 2 no mesmo formato."
+        }
+      ]
+    },
+    {
+      "week": 33,
+      "phase": 5,
+      "title": "Achados e conversa com o dev",
+      "sessions": [
+        {
+          "id": "w33s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Achado 3. Qualidade > quantidade."
+        },
+        {
+          "id": "w33s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Reescreva os 3 como se o leitor fosse voce-dev de seis meses atras."
+        },
+        {
+          "id": "w33s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Ligue cada achado a C, I ou A e a uma linha OWASP."
+        },
+        {
+          "id": "w33s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "O que voce NAO testou. Escopo honesto."
+        },
+        {
+          "id": "w33s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Pacote PDF/Markdown dos achados no portfolio."
+        }
+      ]
+    },
+    {
+      "week": 34,
+      "phase": 5,
+      "title": "Python defensivo",
+      "sessions": [
+        {
+          "id": "w34s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Ler arquivo, contar linhas, dict. Exercicios minimos."
+        },
+        {
+          "id": "w34s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Parser de falhas de login na copia do log."
+        },
+        {
+          "id": "w34s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Top IPs. Saida limpa no terminal."
+        },
+        {
+          "id": "w34s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Tratamento de erro: arquivo ausente, encoding."
+        },
+        {
+          "id": "w34s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "README de 15 linhas: o que faz, o que nao faz, como rodar."
+        }
+      ]
+    },
+    {
+      "week": 35,
+      "phase": 5,
+      "title": "Incidente caseiro",
+      "sessions": [
+        {
+          "id": "w35s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Playbook de 1 pagina (detectar, conter, documentar, recuperar)."
+        },
+        {
+          "id": "w35s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Gere o cenario (falhas SSH). Detecte com script + grep."
+        },
+        {
+          "id": "w35s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Contencao: ufw na VM. Verifique ss e log."
+        },
+        {
+          "id": "w35s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Relatorio IR. Decida snapshot vs preservar evidencias segundo seu RoE."
+        },
+        {
+          "id": "w35s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Retrospectiva: o que o playbook nao cobriu."
+        }
+      ]
+    },
+    {
+      "week": 36,
+      "phase": 5,
+      "title": "Projeto 5 e gate",
+      "sessions": [
+        {
+          "id": "w36s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Empacotar script + relatorio IR + 3 achados web."
+        },
+        {
+          "id": "w36s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Releitura etica: tudo foi no lab?"
+        },
+        {
+          "id": "w36s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Apresentacao de 8 min para voce mesmo (grave)."
+        },
+        {
+          "id": "w36s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Avaliacao fase 5."
+        },
+        {
+          "id": "w36s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Gate: Nmap explicado, ticket de log, 3 achados. Senao, 30–33."
+        }
+      ]
+    },
+    {
+      "week": 37,
+      "phase": 6,
+      "title": "Escolher com dados",
+      "sessions": [
+        {
+          "id": "w37s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Mapa das trilhas. Dia tipico de cada uma."
+        },
+        {
+          "id": "w37s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "O que combina com 5h/semana e com perfil de dev."
+        },
+        {
+          "id": "w37s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Conversas: 2 relatos publicos de transicao (blog/podcast). Anote o prosaico."
+        },
+        {
+          "id": "w37s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Primeira escolha: primaria + secundaria."
+        },
+        {
+          "id": "w37s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "O que ainda falta da base para essa escolha."
+        }
+      ]
+    },
+    {
+      "week": 38,
+      "phase": 6,
+      "title": "Blue vs Red vs AppSec",
+      "sessions": [
+        {
+          "id": "w38s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Reescreva um ticket no formato SOC."
+        },
+        {
+          "id": "w38s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Leia um relatorio publico de pentest/bug bounty (estrutura so)."
+        },
+        {
+          "id": "w38s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Review de 5 riscos de um repo seu (AppSec raso)."
+        },
+        {
+          "id": "w38s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Cloud: shared responsibility em analogia. Sem conta cloud obrigatória."
+        },
+        {
+          "id": "w38s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Decisao: trilha dos proximos 12 semanas."
+        }
+      ]
+    },
+    {
+      "week": 39,
+      "phase": 6,
+      "title": "Portfolio e certificacao no momento certo",
+      "sessions": [
+        {
+          "id": "w39s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Indice do diario. 3 artefatos melhores."
+        },
+        {
+          "id": "w39s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Sobre mim honesto: 8 linhas."
+        },
+        {
+          "id": "w39s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Security+: o que e, quando faz sentido (depois da base), o que nao substitui."
+        },
+        {
+          "id": "w39s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Lacunas vs vagas junior que voce leu (3 vagas). Nao se candidate mentindo."
+        },
+        {
+          "id": "w39s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Plano de 12 semanas da trilha (voce escreve; eu posso detalhar depois)."
+        }
+      ]
+    },
+    {
+      "week": 40,
+      "phase": 6,
+      "title": "Capstone e proximo ciclo",
+      "sessions": [
+        {
+          "id": "w40s1",
+          "name": "Sessao 1 · 1h",
+          "plan": "Capstone: 1 diagrama + 1 ticket + 1 achado + 1 script."
+        },
+        {
+          "id": "w40s2",
+          "name": "Sessao 2 · 1h",
+          "plan": "Ensaio de entrevista: explique Nmap sem jargao vazio."
+        },
+        {
+          "id": "w40s3",
+          "name": "Sessao 3 · 1h",
+          "plan": "Ensaio: explique um achado web para um dev."
+        },
+        {
+          "id": "w40s4",
+          "name": "Sessao 4 · 1h",
+          "plan": "Avaliacao final da formacao geral."
+        },
+        {
+          "id": "w40s5",
+          "name": "Sessao 5 · 1h",
+          "plan": "Celebre o volume (200h). Comece a semana 1 da especializacao, nao um terceiro 'curso introdutorio'."
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "phase": "1",
+      "name": "Hyper-V / VirtualBox",
+      "serves": "Isolar o laboratorio do Windows principal",
+      "when": "Antes de qualquer SO guest e para sempre depois",
+      "inside": "Emula hardware; o guest acha que e um PC",
+      "need": "Nocao de host/guest/snapshot",
+      "example": "VM Ubuntu + snapshot 'limpo'",
+      "watch": "A VM restaura; o host nao muda"
+    },
+    {
+      "phase": "1",
+      "name": "Gerenciador de Tarefas",
+      "serves": "Ver processos, CPU, memoria, inicializacao",
+      "when": "Todo diagnostico no Windows",
+      "inside": "Consulta o kernel sobre processos e recursos",
+      "need": "Programa vs processo",
+      "example": "Classificar 10 processos",
+      "watch": "Nome, usuario, se voce abriu ou nao"
+    },
+    {
+      "phase": "2",
+      "name": "ipconfig / ping / Resolve-DnsName",
+      "serves": "Ler a config IP e testar alcance e DNS",
+      "when": "'Nao tem internet' e inventario de LAN",
+      "inside": "Perguntam ao SO e mandam ICMP/DNS",
+      "need": "IP, mascara, gateway",
+      "example": "ping 8.8.8.8 vs ping um nome",
+      "watch": "Falha de nome com ping de IP ok = DNS"
+    },
+    {
+      "phase": "2",
+      "name": "DevTools (aba Rede)",
+      "serves": "Ver HTTP(S) como o navegador ve",
+      "when": "Depois de metodos e status",
+      "inside": "O proprio browser lista requests que ele fez",
+      "need": "GET/POST, headers, TLS no essencial",
+      "example": "Um document 200 em site legitimo",
+      "watch": "Metodo, status, Host, cookie presente ou nao"
+    },
+    {
+      "phase": "2",
+      "name": "Wireshark",
+      "serves": "Capturar e filtrar pacotes",
+      "when": "Depois de TCP/IP, DNS e portas",
+      "inside": "Copia quadros da interface e decodifica protocolos",
+      "need": "Camadas, DNS, etica (so sua VM)",
+      "example": "Filtro dns durante nslookup",
+      "watch": "Pergunta, resposta, IPs — nao o conteudo HTTPS"
+    },
+    {
+      "phase": "3",
+      "name": "Terminal Linux (bash)",
+      "serves": "Administrar e investigar sem GUI",
+      "when": "Toda a fase 3 em diante",
+      "inside": "Interprete de comandos que pede syscalls ao kernel",
+      "need": "Caminhos e usuarios",
+      "example": "ls -l /etc | less",
+      "watch": "Dono, permissao, erros de permissao"
+    },
+    {
+      "phase": "3",
+      "name": "ssh, ip, ss, curl, journalctl",
+      "serves": "Acesso remoto, inventario de rede, HTTP, logs",
+      "when": "Depois de usuarios e processos",
+      "inside": "Cliente TLS/SSH; netlink; HTTP; journald",
+      "need": "Portas, auth, Linux basico",
+      "example": "ss -tulpn comparado com um servico",
+      "watch": "LISTEN vs ESTAB; linhas de Failed password"
+    },
+    {
+      "phase": "5",
+      "name": "Nmap",
+      "serves": "Inventariar portas/servicos no alvo autorizado",
+      "when": "So apos redes + Linux + RoE",
+      "inside": "Envia sondas TCP/UDP e classifica respostas",
+      "need": "Portas, handshake, firewall, IP da VM",
+      "example": "Scan do IP interno do Ubuntu Server",
+      "watch": "open/closed/filtered alinhado ao ss do alvo"
+    },
+    {
+      "phase": "5",
+      "name": "OWASP Juice Shop (local)",
+      "serves": "App de treino para identificar classes web",
+      "when": "Depois de HTTP + OWASP",
+      "inside": "Aplicacao Node propositalmente falha, no localhost",
+      "need": "Top 10 em impacto; etica",
+      "example": "Scoreboard oficial + 3 achados escritos",
+      "watch": "Impacto e recomendacao, nao lista de payloads"
+    },
+    {
+      "phase": "5",
+      "name": "Python 3",
+      "serves": "Automatizar leitura de log",
+      "when": "Depois de logs Linux",
+      "inside": "Script le texto e agrega",
+      "need": "if/for/dict; arquivo seu",
+      "example": "Contar falhas SSH por IP",
+      "watch": "Totais batem com grep"
+    }
+  ],
+  "labs": [
+    {
+      "phase": 1,
+      "name": "Tarefas e privilegio",
+      "detail": "Gerenciador de Tarefas + usuario padrao tentando atos de admin."
+    },
+    {
+      "phase": 1,
+      "name": "VM e snapshot",
+      "detail": "Ubuntu Desktop, snapshot, restaurar, confirmar que o host nao quebrou."
+    },
+    {
+      "phase": 2,
+      "name": "Inventario IP",
+      "detail": "ipconfig, ping IP vs nome, desenho da LAN."
+    },
+    {
+      "phase": 2,
+      "name": "Portas locais",
+      "detail": "Listening ports no Windows ligadas a processo. Sem scanner externo."
+    },
+    {
+      "phase": 2,
+      "name": "HTTP visivel",
+      "detail": "DevTools em site legitimo: um request completo anotado."
+    },
+    {
+      "phase": 2,
+      "name": "Captura DNS",
+      "detail": "Wireshark na VM, filtro dns, query e resposta."
+    },
+    {
+      "phase": 3,
+      "name": "Permissoes",
+      "detail": "chmod na home; ler ls -l; Bandit inicial se couber."
+    },
+    {
+      "phase": 3,
+      "name": "Auth log",
+      "detail": "Falhas SSH geradas por voce e encontradas no journal/auth."
+    },
+    {
+      "phase": 3,
+      "name": "SSH com chave + ufw",
+      "detail": "Entrar sem senha; deny incoming; allow 22 no lab."
+    },
+    {
+      "phase": 4,
+      "name": "Certificado e hash",
+      "detail": "Cadeado HTTPS + sha256 de uma frase sua."
+    },
+    {
+      "phase": 4,
+      "name": "CVE no contexto",
+      "detail": "Um CVE lido; afeta o lab ou nao, com evidencia."
+    },
+    {
+      "phase": 5,
+      "name": "Nmap vs ss",
+      "detail": "Mesmo alvo, duas visoes. So IP de lab."
+    },
+    {
+      "phase": 5,
+      "name": "Ticket de incidente",
+      "detail": "Timeline de SSH + playbook + ufw."
+    },
+    {
+      "phase": 5,
+      "name": "Juice Shop local",
+      "detail": "Tres achados no formato de correcao."
+    },
+    {
+      "phase": 5,
+      "name": "Parser de log",
+      "detail": "Script Python na copia do log."
+    }
+  ],
+  "exams": [
+    {
+      "phase": 1,
+      "mc": [
+        {
+          "q": "Um processo e:",
+          "options": [
+            "A) Arquivo no disco",
+            "B) Programa em execucao",
+            "C) Uma conta de usuario",
+            "D) Um endereco IP"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "Snapshot serve principalmente para:",
+          "options": [
+            "A) Acelerar a internet",
+            "B) Voltar a VM a um estado conhecido",
+            "C) Trocar o IP publico",
+            "D) Varrer portas"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "Usar o dia a dia como Administrador:",
+          "options": [
+            "A) E obrigatorio no Windows",
+            "B) Aumenta o impacto se um programa malicioso rodar",
+            "C) Impede malware",
+            "D) Substitui antivírus"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "PID identifica:",
+          "options": [
+            "A) Um arquivo",
+            "B) Uma pasta",
+            "C) Uma instancia em execucao",
+            "D) Uma mascara de rede"
+          ],
+          "answer": "C"
+        },
+        {
+          "q": "A VM e segura o bastante para:",
+          "options": [
+            "A) Testar sistemas de terceiros",
+            "B) Isolar labs do host — nao para ignorar a lei",
+            "C) Substituir backup",
+            "D) Esconder IP publico"
+          ],
+          "answer": "B"
+        }
+      ],
+      "open": [
+        "Explique arquivo vs programa vs processo com um exemplo do seu PC.",
+        "Por que o laboratorio nao e o Windows do trabalho?",
+        "O que o UAC esta perguntando, em uma frase?"
+      ],
+      "practical": "Crie um usuario padrao e liste 3 acoes que ele nao consegue fazer.",
+      "challenge": "Restaure o snapshot da VM e prove com um arquivo que desapareceu.",
+      "reviewIfWrong": "Semanas 1–3. Nao instale scanner. Nao avance redes se processo/privilegio ainda misturam."
+    },
+    {
+      "phase": 2,
+      "mc": [
+        {
+          "q": "A mascara serve para:",
+          "options": [
+            "A) Criptografar o IP",
+            "B) Separar rede de host",
+            "C) Abrir a porta 80",
+            "D) Trocar DNS"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "192.168.0.10 e tipicamente:",
+          "options": [
+            "A) IP publico",
+            "B) IP privado",
+            "C) Um MAC",
+            "D) Uma porta"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "Se ping no IP funciona e o nome falha, suspeite de:",
+          "options": [
+            "A) Disco cheio",
+            "B) DNS",
+            "C) UAC",
+            "D) Snapshot"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "HTTPS garante principalmente:",
+          "options": [
+            "A) Que o site nao tem bugs",
+            "B) Protecao do transito (e identidade do certificado)",
+            "C) Que o usuario e admin",
+            "D) Que o DNS e honesto sempre"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "NAT faz:",
+          "options": [
+            "A) Varios privados sairem como um publico",
+            "B) Abrir todas as portas",
+            "C) Substituir firewall",
+            "D) Resolver nomes"
+          ],
+          "answer": "A"
+        }
+      ],
+      "open": [
+        "Desenhe encapsulamento de um GET HTTPS em camadas que voce usa de verdade.",
+        "O que uma porta LISTENING significa?",
+        "O que o Wireshark mostra em HTTPS alem de IPs e portas?"
+      ],
+      "practical": "Capture um DNS seu e anote query + IP da resposta.",
+      "challenge": "Diagnostico escrito: 'o site nao abre' com 4 hipoteses em camadas diferentes.",
+      "reviewIfWrong": "Semanas 7–11. Sem Nmap ate o gate desta fase passar."
+    },
+    {
+      "phase": 3,
+      "mc": [
+        {
+          "q": "No ls -l, o x em um diretorio permite:",
+          "options": [
+            "A) Apagar o disco",
+            "B) Atravessar/entrar na pasta",
+            "C) Virar root",
+            "D) Abrir porta 22"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "sudo e:",
+          "options": [
+            "A) Login grafico",
+            "B) Executar comando com privilegio elevado, auditavel",
+            "C) Um editor",
+            "D) Um DNS"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "ss -tulpn ajuda a ver:",
+          "options": [
+            "A) Hash de senha",
+            "B) Portas e processos de escuta",
+            "C) Certificados de site",
+            "D) Snapshots"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "A chave privada SSH deve:",
+          "options": [
+            "A) Ir para o Git do portfolio",
+            "B) Ficar so com voce, permissao restrita",
+            "C) Ser 777",
+            "D) Ser o IP da VM"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "journalctl / auth.log servem para:",
+          "options": [
+            "A) Acelerar CPU",
+            "B) Registrar eventos, inclusive logins",
+            "C) Subnettar",
+            "D) Gerar CVE"
+          ],
+          "answer": "B"
+        }
+      ],
+      "open": [
+        "Traduza uma linha ls -l completa.",
+        "Como voce acha uma falha de senha SSH que voce mesmo gerou?",
+        "Por que nao viver como root?"
+      ],
+      "practical": "Entre por SSH com chave e extraia 3 linhas de log do seu login.",
+      "challenge": "Inventario: IPs + LISTEN + um servico systemd relacionado.",
+      "reviewIfWrong": "Semanas 14–18. Ferramentas da fase 5 esperam isto."
+    },
+    {
+      "phase": 4,
+      "mc": [
+        {
+          "q": "Autenticacao e:",
+          "options": [
+            "A) Provar quem e",
+            "B) Dizer o que pode fazer",
+            "C) Um hash de arquivo",
+            "D) Um /24"
+          ],
+          "answer": "A"
+        },
+        {
+          "q": "Hash de senha e:",
+          "options": [
+            "A) Criptografia reversivel com a chave do site",
+            "B) Resumo unidirecional",
+            "C) Um certificado",
+            "D) Um firewall"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "CVSS alto significa:",
+          "options": [
+            "A) Com certeza vai te atingir amanha",
+            "B) Gravidade estimada — ainda precisa ver se o produto existe no seu ambiente",
+            "C) Que e malware",
+            "D) Que o DNS caiu"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "Disponibilidade falha quando:",
+          "options": [
+            "A) Um PDF e lido por quem nao deveria",
+            "B) O servico nao esta la quando precisam",
+            "C) O hash muda",
+            "D) O snapshot restaura"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "OWASP Top 10 e:",
+          "options": [
+            "A) Lista de exploits para a internet",
+            "B) Classes de risco em aplicacoes",
+            "C) Um SO",
+            "D) Um tipo de cabo"
+          ],
+          "answer": "B"
+        }
+      ],
+      "open": [
+        "De um exemplo seu para C, I e A.",
+        "O que o cadeado HTTPS nao garante?",
+        "Como voce decide se um CVE e acao agora ou ruido?"
+      ],
+      "practical": "MFA em conta real + CVE documentado afeta/nao afeta o lab.",
+      "challenge": "Threat model de 1 pagina de um app seu, sem payloads.",
+      "reviewIfWrong": "Semanas 21–25. Nao abra Juice Shop para 'tentar tudo' sem este vocabulario."
+    },
+    {
+      "phase": 5,
+      "mc": [
+        {
+          "q": "Nmap neste plano aponta para:",
+          "options": [
+            "A) A internet inteira",
+            "B) O Wi-Fi do vizinho",
+            "C) IP de VM no seu lab",
+            "D) O site do seu empregador"
+          ],
+          "answer": "C"
+        },
+        {
+          "q": "filtered em geral sugere:",
+          "options": [
+            "A) Disco cheio",
+            "B) Sem resposta util — frequentemente firewall",
+            "C) Hash errado",
+            "D) Snapshot"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "Um achado web bom tem:",
+          "options": [
+            "A) So o payload",
+            "B) Titulo, evidencia, impacto, recomendacao",
+            "C) So um print colorido",
+            "D) A senha de producao"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "O script Python deve ler:",
+          "options": [
+            "A) Logs de terceiros na rua",
+            "B) Copia de log do seu lab",
+            "C) /etc/shadow de producao",
+            "D) Cartao de credito"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "Primeiro passo etico da fase 5:",
+          "options": [
+            "A) RoE escrito",
+            "B) Instalar todas as tools Kali",
+            "C) Escanear o ASN da empresa",
+            "D) Postar exploit"
+          ],
+          "answer": "A"
+        }
+      ],
+      "open": [
+        "Como voce prova que o Nmap e o ss falam do mesmo servico?",
+        "O que falta num ticket que so diz 'SSH estranho'?",
+        "Por que Juice Shop no localhost nao autoriza testar um site qualquer?"
+      ],
+      "practical": "Nmap no IP de lab + 3 linhas ss correspondentes.",
+      "challenge": "Pacote: ticket + 1 achado + saida do script.",
+      "reviewIfWrong": "RoE, semana 30 e 31. Sem Metasploit neste ciclo — nao e lacuna, e recorte."
+    },
+    {
+      "phase": 6,
+      "mc": [
+        {
+          "q": "SOC L1 vive principalmente de:",
+          "options": [
+            "A) Escrever exploits",
+            "B) Triagem de alerta, evidencia e documentacao",
+            "C) IAM da AWS no primeiro dia",
+            "D) Reversing de rootkit"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "Pentest profissional exige:",
+          "options": [
+            "A) So Kali",
+            "B) Autorizacao e escopo",
+            "C) Escanear o cafe",
+            "D) Postar no TikTok o resultado"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "Seu background de dev ajuda mais imediatamente em:",
+          "options": [
+            "A) AppSec (depois da base)",
+            "B) Firmware de satelite",
+            "C) Antenas RF",
+            "D) Direito penal"
+          ],
+          "answer": "A"
+        },
+        {
+          "q": "Security+ neste plano e:",
+          "options": [
+            "A) Semana 1 obrigatoria",
+            "B) Marco posterior opcional, nao substitui lab",
+            "C) Um hypervisor",
+            "D) Um tipo de hash"
+          ],
+          "answer": "B"
+        },
+        {
+          "q": "Ao terminar as 40 semanas voce deve:",
+          "options": [
+            "A) Recomecar um curso 'zero absoluto'",
+            "B) Seguir 12 semanas na trilha escolhida",
+            "C) Atacar producao",
+            "D) Parar Linux para sempre"
+          ],
+          "answer": "B"
+        }
+      ],
+      "open": [
+        "Qual trilha voce escolhe e por que, com 5h/semana?",
+        "Que artefato seu prova fundamento, nao ferramenta?",
+        "O que voce ainda nao e — em uma frase honesta?"
+      ],
+      "practical": "Indice de portfolio com 4 evidencias e um plano de 12 semanas.",
+      "challenge": "Grave 8 min: explique Nmap e um achado web para um recrutador nao tecnico.",
+      "reviewIfWrong": "Fase 5 artefatos. Carreira sem evidencia e so narrativa."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Module {
+  id          String     @id
+  sortOrder   Int
+  title       String
+  description String
+  weeks       String
+  hours       Int
+  topics      Topic[]
+  resources   Resource[]
+}
+
+model Topic {
+  id                    String         @id
+  moduleId              String
+  module                Module         @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  sortOrder             Int
+  kind                  String
+  title                 String
+  what                  String
+  why                   String
+  needToKnow            String
+  practice              String
+  objective             String
+  estimatedMinutes      Int
+  projectGoal           String?
+  projectRequirements   String?
+  projectSteps          String?
+  projectExpected       String?
+  projectDoneWhen       String?
+  status                String         @default("pending")
+  checks                TopicCheck[]
+  sessions              StudySession[]
+  notes                 Note[]
+}
+
+model TopicCheck {
+  id        String  @id @default(cuid())
+  topicId   String
+  topic     Topic   @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  key       String
+  label     String
+  sortOrder Int
+  done      Boolean @default(false)
+
+  @@unique([topicId, key])
+}
+
+model Resource {
+  id       String @id @default(cuid())
+  moduleId String
+  module   Module @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  kind     String
+  name     String
+  detail   String
+  extra    String?
+}
+
+model StudySession {
+  id          String    @id @default(cuid())
+  topicId     String
+  topic       Topic     @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  startedAt   DateTime
+  endedAt     DateTime?
+  durationSec Int?
+  status      String    @default("in_progress")
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  topicId   String
+  topic     Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  body      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model UserStats {
+  id            String  @id @default("local")
+  xp            Int     @default(0)
+  streak        Int     @default(0)
+  lastStudyDate String?
+}
