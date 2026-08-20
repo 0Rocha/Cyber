@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { isTopicUnlocked } from "@/lib/queries";
 
 export async function GET() {
   try {
@@ -22,6 +23,13 @@ export async function POST(request: Request) {
     const body = (await request.json()) as { topicId?: string };
     if (!body.topicId) {
       return NextResponse.json({ error: "Tópico obrigatório." }, { status: 400 });
+    }
+
+    if (!(await isTopicUnlocked(body.topicId))) {
+      return NextResponse.json(
+        { error: "Conclua o módulo anterior antes de estudar este tópico." },
+        { status: 403 },
+      );
     }
 
     const open = await prisma.studySession.findFirst({

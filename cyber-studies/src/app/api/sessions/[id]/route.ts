@@ -30,7 +30,7 @@ export async function PATCH(_request: Request, { params }: Params) {
       },
     });
 
-    await awardSessionXp(durationSec);
+    await awardSessionXp(durationSec, session.topicId);
     return NextResponse.json({ session: updated });
   } catch (error) {
     console.error(error);

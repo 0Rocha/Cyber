@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { AppShell } from "@/components/AppShell";
 import { ToastHost } from "@/components/Toast";
 import { getDashboardData } from "@/lib/queries";
+import { getActiveTrackSlug } from "@/lib/track";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Cyber — plano de estudos",
-  description: "Acompanhamento do plano de formação geral em Cybersecurity.",
+  title: "Estudos — Cyber e Programação",
+  description: "Acompanhamento de trilhas de Cybersecurity e Programação.",
 };
 
 export default async function RootLayout({
@@ -25,11 +26,12 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const activeTrack = await getActiveTrackSlug();
   let overallPercent = 0;
   let xp = 0;
   let streak = 0;
   try {
-    const data = await getDashboardData();
+    const data = await getDashboardData(activeTrack);
     overallPercent = data.percent;
     xp = data.xp;
     streak = data.streak;
@@ -40,7 +42,12 @@ export default async function RootLayout({
   return (
     <html lang="pt-BR">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <AppShell overallPercent={overallPercent} xp={xp} streak={streak}>
+        <AppShell
+          overallPercent={overallPercent}
+          xp={xp}
+          streak={streak}
+          activeTrack={activeTrack}
+        >
           {children}
         </AppShell>
         <ToastHost />

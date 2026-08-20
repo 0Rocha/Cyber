@@ -1,0 +1,793 @@
+{
+  "track": {
+    "id": "programming",
+    "slug": "programming",
+    "title": "Programação",
+    "description": "Stack progressiva: fundamentos → JS/TS → Node/Express → PostgreSQL → React/Next → projeto integrado.",
+    "sortOrder": 2
+  },
+  "checkItems": [
+    {
+      "key": "conceito",
+      "label": "Conceito estudado"
+    },
+    {
+      "key": "explicacao",
+      "label": "Explicação compreendida"
+    },
+    {
+      "key": "exemplo",
+      "label": "Exemplo revisado"
+    },
+    {
+      "key": "demonstracao",
+      "label": "Demonstração feita"
+    },
+    {
+      "key": "exercicio",
+      "label": "Exercício realizado"
+    },
+    {
+      "key": "desafio",
+      "label": "Desafio prático feito"
+    },
+    {
+      "key": "revisao",
+      "label": "Revisão concluída"
+    }
+  ],
+  "modules": [
+    {
+      "id": "prog-m1",
+      "sortOrder": 1,
+      "title": "Fundamentos",
+      "description": "Lógica, tipos de dados, Git e terminal para quem vai construir software.",
+      "weeks": "1–3",
+      "hours": 15,
+      "prerequisiteModuleId": null
+    },
+    {
+      "id": "prog-m2",
+      "sortOrder": 2,
+      "title": "JavaScript e TypeScript",
+      "description": "Sintaxe, funções, async/await e tipagem gradual com TypeScript.",
+      "weeks": "4–8",
+      "hours": 25,
+      "prerequisiteModuleId": "prog-m1"
+    },
+    {
+      "id": "prog-m3",
+      "sortOrder": 3,
+      "title": "Node.js e Express",
+      "description": "HTTP no servidor, rotas, middleware e API REST simples.",
+      "weeks": "9–12",
+      "hours": 20,
+      "prerequisiteModuleId": "prog-m2"
+    },
+    {
+      "id": "prog-m4",
+      "sortOrder": 4,
+      "title": "PostgreSQL",
+      "description": "SQL, modelagem básica e acesso a dados com TypeORM ou Prisma.",
+      "weeks": "13–16",
+      "hours": 20,
+      "prerequisiteModuleId": "prog-m3"
+    },
+    {
+      "id": "prog-m5",
+      "sortOrder": 5,
+      "title": "React e Next.js",
+      "description": "Componentes, estado, App Router e consumo de API.",
+      "weeks": "17–22",
+      "hours": 30,
+      "prerequisiteModuleId": "prog-m4"
+    },
+    {
+      "id": "prog-m6",
+      "sortOrder": 6,
+      "title": "Projeto integrado",
+      "description": "API + front + banco em lab local — fechar o ciclo da stack.",
+      "weeks": "23–26",
+      "hours": 20,
+      "prerequisiteModuleId": "prog-m5"
+    }
+  ],
+  "topics": [
+    {
+      "kind": "study",
+      "estimatedMinutes": 60,
+      "example": "if (idade >= 18) { ... }",
+      "demo": "No Node REPL ou navegador, declare variáveis e um if.",
+      "challenge": "Implemente o algoritmo em JS puro.",
+      "reviewHints": "Entrada → processo → saída.",
+      "needToKnow": [
+        "variável",
+        "if/for",
+        "tipos básicos"
+      ],
+      "id": "prog-logica",
+      "moduleId": "prog-m1",
+      "sortOrder": 1,
+      "title": "Lógica e tipos de dados",
+      "what": "Programar é dar instruções claras: variáveis, condições, loops e tipos (número, texto, booleano, lista).",
+      "why": "Sem lógica, frameworks não salvam.",
+      "practice": "Escreva um algoritmo em português: filtrar pares de uma lista.",
+      "objective": "Explicar e codar um fluxo simples."
+    },
+    {
+      "kind": "study",
+      "estimatedMinutes": 60,
+      "example": "git status; git add; git commit",
+      "demo": "Crie um repo local e faça 2 commits.",
+      "challenge": "Descreva o que NÃO deve ir para o Git.",
+      "reviewHints": "Commit conta história.",
+      "needToKnow": [
+        "status/add/commit",
+        ".gitignore"
+      ],
+      "id": "prog-git-terminal",
+      "moduleId": "prog-m1",
+      "sortOrder": 2,
+      "title": "Git e terminal",
+      "what": "Git versiona código. Terminal executa comandos do dia a dia do dev.",
+      "why": "Todo time usa Git; .env e segredos não vão no commit.",
+      "practice": "Adicione .gitignore com node_modules e .env.",
+      "objective": "Versionar um projeto mínimo com segurança básica."
+    },
+    {
+      "kind": "project",
+      "estimatedMinutes": 180,
+      "example": "README diz o que o script faz e como rodar.",
+      "demo": "node script.js",
+      "challenge": "Dois commits com mensagens úteis.",
+      "reviewHints": "Sem segredos.",
+      "needToKnow": [
+        "Git",
+        "Lógica"
+      ],
+      "id": "prog-p1",
+      "moduleId": "prog-m1",
+      "sortOrder": 100,
+      "title": "Projeto — Repo de estudos",
+      "what": "Repositório com README, .gitignore e um script JS de lógica.",
+      "why": "Base de portfolio.",
+      "practice": "Publique localmente (commits claros).",
+      "objective": "Repo limpo e executável.",
+      "projectGoal": "Primeiro artefato versionado.",
+      "projectRequirements": [
+        "Git",
+        "Node"
+      ],
+      "projectSteps": [
+        "Init",
+        "Script",
+        "README",
+        "gitignore"
+      ],
+      "projectExpected": "Repo local ok.",
+      "projectDoneWhen": [
+        "Roda no terminal",
+        "Sem .env commitado"
+      ]
+    },
+    {
+      "kind": "study",
+      "estimatedMinutes": 60,
+      "example": "const soma = (a, b) => a + b;",
+      "demo": "Crie funções que filtram e mapeiam um array.",
+      "challenge": "Refatore código duplicado em funções.",
+      "reviewHints": "Pequenas funções > funções gigantes.",
+      "needToKnow": [
+        "function/arrow",
+        "array methods básicos"
+      ],
+      "id": "prog-js-sintaxe",
+      "moduleId": "prog-m2",
+      "sortOrder": 1,
+      "title": "JavaScript: sintaxe e funções",
+      "what": "Funções, arrays, objetos e módulos ES.",
+      "why": "JS é a lingua franca do seu ecossistema.",
+      "practice": "Leia um JSON de arquivo e imprima campos.",
+      "objective": "Escrever JS legível sem framework."
+    },
+    {
+      "kind": "study",
+      "estimatedMinutes": 60,
+      "example": "const data = await fetch(url).then(r => r.json())",
+      "demo": "fetch de uma API pública e tipagem básica da resposta.",
+      "challenge": "Trate erro de rede com try/catch.",
+      "reviewHints": "await só dentro de async.",
+      "needToKnow": [
+        "Promise",
+        "async/await",
+        "type/interface"
+      ],
+      "id": "prog-async-ts",
+      "moduleId": "prog-m2",
+      "sortOrder": 2,
+      "title": "Async/await e TypeScript",
+      "what": "Promises e async/await para I/O. TypeScript adiciona tipos.",
+      "why": "APIs e banco são assíncronos; tipos pegam erro cedo.",
+      "practice": "Converta um .js pequeno para .ts com tipos explícitos.",
+      "objective": "Chamar API e tipar o resultado no essencial."
+    },
+    {
+      "kind": "project",
+      "estimatedMinutes": 180,
+      "example": "Contar linhas ou palavras.",
+      "demo": "tsx ou ts-node para rodar.",
+      "challenge": "Argumento de linha de comando para o caminho do arquivo.",
+      "reviewHints": "Erros amigáveis.",
+      "needToKnow": [
+        "TS",
+        "fs"
+      ],
+      "id": "prog-p2",
+      "moduleId": "prog-m2",
+      "sortOrder": 100,
+      "title": "Projeto — CLI em TypeScript",
+      "what": "Script TS que lê um arquivo e gera um resumo.",
+      "why": "Fecha JS/TS com artefato útil.",
+      "practice": "README com como instalar e executar.",
+      "objective": "CLI pequena tipada.",
+      "projectGoal": "Ferramenta de texto em TS.",
+      "projectRequirements": [
+        "TypeScript"
+      ],
+      "projectSteps": [
+        "Setup",
+        "Ler arquivo",
+        "Resumo",
+        "README"
+      ],
+      "projectExpected": "Script tipado.",
+      "projectDoneWhen": [
+        "Roda",
+        "Tipos básicos",
+        "README"
+      ]
+    },
+    {
+      "kind": "study",
+      "estimatedMinutes": 60,
+      "example": "app.get('/health', (req,res) => res.json({ok:true}))",
+      "demo": "Suba Express na porta 3000 e teste no browser/curl.",
+      "challenge": "Middleware que loga método e URL.",
+      "reviewHints": "Status HTTP corretos.",
+      "needToKnow": [
+        "req/res",
+        "router",
+        "middleware"
+      ],
+      "id": "prog-http-express",
+      "moduleId": "prog-m3",
+      "sortOrder": 1,
+      "title": "HTTP e Express",
+      "what": "Servidor escuta portas; Express define rotas e middleware.",
+      "why": "Backend da sua stack.",
+      "practice": "Crie GET e POST de um recurso em memória.",
+      "objective": "API REST mínima no ar."
+    },
+    {
+      "kind": "study",
+      "estimatedMinutes": 60,
+      "example": "POST /items com body { name } — rejeitar se name vazio.",
+      "demo": "Retorne 400 em payload inválido.",
+      "challenge": "Documente as rotas em Markdown.",
+      "reviewHints": "Nunca confie no client.",
+      "needToKnow": [
+        "CRUD",
+        "status 4xx/5xx"
+      ],
+      "id": "prog-api-rest",
+      "moduleId": "prog-m3",
+      "sortOrder": 2,
+      "title": "API REST e validação",
+      "what": "Recursos, verbos, JSON e validação de entrada.",
+      "why": "API sem validação vira incidente.",
+      "practice": "CRUD em memória com ids.",
+      "objective": "CRUD documentado e validado no básico."
+    },
+    {
+      "kind": "project",
+      "estimatedMinutes": 180,
+      "example": "GET/POST/PATCH/DELETE /tasks",
+      "demo": "Teste com curl ou Insomnia.",
+      "challenge": "Healthcheck /health",
+      "reviewHints": "Código organizado em pastas simples.",
+      "needToKnow": [
+        "Express"
+      ],
+      "id": "prog-p3",
+      "moduleId": "prog-m3",
+      "sortOrder": 100,
+      "title": "Projeto — API de tarefas",
+      "what": "Express com CRUD de tasks em memória + README.",
+      "why": "Base para plugar banco no próximo módulo.",
+      "practice": "Validação mínima de título.",
+      "objective": "API testável localmente.",
+      "projectGoal": "API REST de tarefas.",
+      "projectRequirements": [
+        "Node",
+        "Express"
+      ],
+      "projectSteps": [
+        "Setup",
+        "Rotas",
+        "Validação",
+        "README"
+      ],
+      "projectExpected": "API no localhost.",
+      "projectDoneWhen": [
+        "CRUD ok",
+        "400 em inválido"
+      ]
+    },
+    {
+      "kind": "study",
+      "estimatedMinutes": 60,
+      "example": "CREATE TABLE tasks (id serial primary key, title text not null);",
+      "demo": "Suba Postgres (Docker ou local) e rode SQL no cliente.",
+      "challenge": "3 queries: listar, filtrar, juntar users+tasks.",
+      "reviewHints": "Normalização leve — sem overengineering.",
+      "needToKnow": [
+        "PK/FK",
+        "CRUD SQL"
+      ],
+      "id": "prog-sql",
+      "moduleId": "prog-m4",
+      "sortOrder": 1,
+      "title": "SQL e modelagem básica",
+      "what": "Tabelas, chaves, SELECT/INSERT/UPDATE/DELETE e relações simples.",
+      "why": "PostgreSQL é o banco da sua stack.",
+      "practice": "Modele users e tasks com FK.",
+      "objective": "Escrever SQL básico com confiança."
+    },
+    {
+      "kind": "study",
+      "estimatedMinutes": 60,
+      "example": "model Task { id title }",
+      "demo": "Conecte a API de tasks ao Postgres via ORM.",
+      "challenge": "Nunca commitar senha do banco.",
+      "reviewHints": ".env + .gitignore.",
+      "needToKnow": [
+        "entity/model",
+        "migrate",
+        "env"
+      ],
+      "id": "prog-orm",
+      "moduleId": "prog-m4",
+      "sortOrder": 2,
+      "title": "TypeORM ou Prisma no essencial",
+      "what": "ORM mapeia tabelas para código. Migrações versionam o schema.",
+      "why": "Produtividade sem esquecer SQL.",
+      "practice": "Migration create + seed de 3 tasks.",
+      "objective": "Persistir a API no Postgres."
+    },
+    {
+      "kind": "project",
+      "estimatedMinutes": 180,
+      "example": "Dados sobrevivem ao restart.",
+      "demo": "Reinicie o server e GET ainda lista tasks.",
+      "challenge": "Índice ou constraint unique no título (opcional).",
+      "reviewHints": "Sem SQL injection — use parâmetros/ORM.",
+      "needToKnow": [
+        "SQL",
+        "ORM"
+      ],
+      "id": "prog-p4",
+      "moduleId": "prog-m4",
+      "sortOrder": 100,
+      "title": "Projeto — API com Postgres",
+      "what": "CRUD de tasks persistente.",
+      "why": "Fecha o backend.",
+      "practice": "README com como subir o banco.",
+      "objective": "API + Postgres estável.",
+      "projectGoal": "Persistência real.",
+      "projectRequirements": [
+        "Postgres",
+        "Express"
+      ],
+      "projectSteps": [
+        "Schema",
+        "ORM",
+        "CRUD",
+        "README"
+      ],
+      "projectExpected": "API persistente.",
+      "projectDoneWhen": [
+        "Restart mantém dados",
+        ".env fora do Git"
+      ]
+    },
+    {
+      "kind": "study",
+      "estimatedMinutes": 60,
+      "example": "useState para lista de tasks.",
+      "demo": "Lista renderizada a partir de array.",
+      "challenge": "Loading e empty state.",
+      "reviewHints": "Um componente = uma responsabilidade.",
+      "needToKnow": [
+        "JSX",
+        "useState",
+        "props"
+      ],
+      "id": "prog-react",
+      "moduleId": "prog-m5",
+      "sortOrder": 1,
+      "title": "React: componentes e estado",
+      "what": "UI = componentes. Estado local e efeitos para dados.",
+      "why": "Front da stack.",
+      "practice": "Formulário controlado para criar item.",
+      "objective": "Tela interativa simples."
+    },
+    {
+      "kind": "study",
+      "estimatedMinutes": 60,
+      "example": "page.tsx lista tasks da API.",
+      "demo": "Next na 3001 consumindo API na 3000.",
+      "challenge": "Tratar erro de API na UI.",
+      "reviewHints": "CORS ou same-origin via rewrite — escolha simples.",
+      "needToKnow": [
+        "App Router",
+        "fetch"
+      ],
+      "id": "prog-next",
+      "moduleId": "prog-m5",
+      "sortOrder": 2,
+      "title": "Next.js App Router e fetch",
+      "what": "Rotas em app/, Server/Client Components, fetch à sua API.",
+      "why": "É o framework que você já usa no ecossistema.",
+      "practice": "Página de lista + formulário de criação.",
+      "objective": "Front Next falando com sua API."
+    },
+    {
+      "kind": "project",
+      "estimatedMinutes": 180,
+      "example": "UX simples, sem dashboard-card fest.",
+      "demo": "Fluxo criar → aparecer na lista.",
+      "challenge": "Marcar task como done.",
+      "reviewHints": "Clareza > enfeite.",
+      "needToKnow": [
+        "React",
+        "Next"
+      ],
+      "id": "prog-p5",
+      "moduleId": "prog-m5",
+      "sortOrder": 100,
+      "title": "Projeto — Front de tarefas",
+      "what": "Next.js listando e criando tasks na API.",
+      "why": "Fecha o front.",
+      "practice": "Estados de loading/erro/vazio.",
+      "objective": "UI útil contra API real.",
+      "projectGoal": "Cliente web das tasks.",
+      "projectRequirements": [
+        "Next",
+        "API anterior"
+      ],
+      "projectSteps": [
+        "Setup Next",
+        "Lista",
+        "Create",
+        "Done"
+      ],
+      "projectExpected": "App Next funcional.",
+      "projectDoneWhen": [
+        "CRUD visível",
+        "Erros tratados"
+      ]
+    },
+    {
+      "kind": "study",
+      "estimatedMinutes": 60,
+      "example": "docker compose opcional para Postgres.",
+      "demo": "Subir as 3 peças e criar uma task de ponta a ponta.",
+      "challenge": "Script npm que documenta a ordem.",
+      "reviewHints": "KISS: não precisa de k8s.",
+      "needToKnow": [
+        "Toda a stack anterior"
+      ],
+      "id": "prog-integracao",
+      "moduleId": "prog-m6",
+      "sortOrder": 1,
+      "title": "Integrar API, front e banco",
+      "what": "Um sistema: Postgres + Express + Next, variáveis de ambiente e README de subida.",
+      "why": "Portfolio e base para Hasura/outros depois.",
+      "practice": "Checklist de subida em 5 passos.",
+      "objective": "Sistema local reproduzível."
+    },
+    {
+      "kind": "study",
+      "estimatedMinutes": 60,
+      "example": "Nunca expor DATABASE_URL no client.",
+      "demo": "Revise o código procurando segredo commitado.",
+      "challenge": "Rate limit simples ou timeout (opcional leve).",
+      "reviewHints": "AppSec raso do módulo cyber ajuda.",
+      "needToKnow": [
+        "env",
+        "validação"
+      ],
+      "id": "prog-qualidade",
+      "moduleId": "prog-m6",
+      "sortOrder": 2,
+      "title": "Qualidade mínima e segurança básica",
+      "what": "Validação, .env, CORS consciente, sem segredo no front.",
+      "why": "Seu lado cyber encontra o lado dev.",
+      "practice": "Lista de 5 riscos do seu app + mitigação.",
+      "objective": "Checklist de higiene no projeto."
+    },
+    {
+      "kind": "project",
+      "estimatedMinutes": 180,
+      "example": "Demo gravada de 5 min (opcional).",
+      "demo": "Fluxo completo create/list/done.",
+      "challenge": "Próximos passos: auth ou Hasura — só no papel.",
+      "reviewHints": "Funcionar > perfeito.",
+      "needToKnow": [
+        "Stack completa"
+      ],
+      "id": "prog-p6",
+      "moduleId": "prog-m6",
+      "sortOrder": 100,
+      "title": "Projeto — Capstone da stack",
+      "what": "App full-stack de tarefas (ou notas) com README e riscos documentados.",
+      "why": "Fecha a trilha de Programação.",
+      "practice": "Empacote repo limpo.",
+      "objective": "Artefato de portfolio.",
+      "projectGoal": "Full-stack local sólido.",
+      "projectRequirements": [
+        "API",
+        "Next",
+        "Postgres"
+      ],
+      "projectSteps": [
+        "Integrar",
+        "Higiene",
+        "README",
+        "Riscos"
+      ],
+      "projectExpected": "Repo demonstrável.",
+      "projectDoneWhen": [
+        "E2E ok",
+        "Sem segredos",
+        "README claro"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "kind": "project",
+      "estimatedMinutes": 180,
+      "example": "README diz o que o script faz e como rodar.",
+      "demo": "node script.js",
+      "challenge": "Dois commits com mensagens úteis.",
+      "reviewHints": "Sem segredos.",
+      "needToKnow": [
+        "Git",
+        "Lógica"
+      ],
+      "id": "prog-p1",
+      "moduleId": "prog-m1",
+      "sortOrder": 100,
+      "title": "Projeto — Repo de estudos",
+      "what": "Repositório com README, .gitignore e um script JS de lógica.",
+      "why": "Base de portfolio.",
+      "practice": "Publique localmente (commits claros).",
+      "objective": "Repo limpo e executável.",
+      "projectGoal": "Primeiro artefato versionado.",
+      "projectRequirements": [
+        "Git",
+        "Node"
+      ],
+      "projectSteps": [
+        "Init",
+        "Script",
+        "README",
+        "gitignore"
+      ],
+      "projectExpected": "Repo local ok.",
+      "projectDoneWhen": [
+        "Roda no terminal",
+        "Sem .env commitado"
+      ]
+    },
+    {
+      "kind": "project",
+      "estimatedMinutes": 180,
+      "example": "Contar linhas ou palavras.",
+      "demo": "tsx ou ts-node para rodar.",
+      "challenge": "Argumento de linha de comando para o caminho do arquivo.",
+      "reviewHints": "Erros amigáveis.",
+      "needToKnow": [
+        "TS",
+        "fs"
+      ],
+      "id": "prog-p2",
+      "moduleId": "prog-m2",
+      "sortOrder": 100,
+      "title": "Projeto — CLI em TypeScript",
+      "what": "Script TS que lê um arquivo e gera um resumo.",
+      "why": "Fecha JS/TS com artefato útil.",
+      "practice": "README com como instalar e executar.",
+      "objective": "CLI pequena tipada.",
+      "projectGoal": "Ferramenta de texto em TS.",
+      "projectRequirements": [
+        "TypeScript"
+      ],
+      "projectSteps": [
+        "Setup",
+        "Ler arquivo",
+        "Resumo",
+        "README"
+      ],
+      "projectExpected": "Script tipado.",
+      "projectDoneWhen": [
+        "Roda",
+        "Tipos básicos",
+        "README"
+      ]
+    },
+    {
+      "kind": "project",
+      "estimatedMinutes": 180,
+      "example": "GET/POST/PATCH/DELETE /tasks",
+      "demo": "Teste com curl ou Insomnia.",
+      "challenge": "Healthcheck /health",
+      "reviewHints": "Código organizado em pastas simples.",
+      "needToKnow": [
+        "Express"
+      ],
+      "id": "prog-p3",
+      "moduleId": "prog-m3",
+      "sortOrder": 100,
+      "title": "Projeto — API de tarefas",
+      "what": "Express com CRUD de tasks em memória + README.",
+      "why": "Base para plugar banco no próximo módulo.",
+      "practice": "Validação mínima de título.",
+      "objective": "API testável localmente.",
+      "projectGoal": "API REST de tarefas.",
+      "projectRequirements": [
+        "Node",
+        "Express"
+      ],
+      "projectSteps": [
+        "Setup",
+        "Rotas",
+        "Validação",
+        "README"
+      ],
+      "projectExpected": "API no localhost.",
+      "projectDoneWhen": [
+        "CRUD ok",
+        "400 em inválido"
+      ]
+    },
+    {
+      "kind": "project",
+      "estimatedMinutes": 180,
+      "example": "Dados sobrevivem ao restart.",
+      "demo": "Reinicie o server e GET ainda lista tasks.",
+      "challenge": "Índice ou constraint unique no título (opcional).",
+      "reviewHints": "Sem SQL injection — use parâmetros/ORM.",
+      "needToKnow": [
+        "SQL",
+        "ORM"
+      ],
+      "id": "prog-p4",
+      "moduleId": "prog-m4",
+      "sortOrder": 100,
+      "title": "Projeto — API com Postgres",
+      "what": "CRUD de tasks persistente.",
+      "why": "Fecha o backend.",
+      "practice": "README com como subir o banco.",
+      "objective": "API + Postgres estável.",
+      "projectGoal": "Persistência real.",
+      "projectRequirements": [
+        "Postgres",
+        "Express"
+      ],
+      "projectSteps": [
+        "Schema",
+        "ORM",
+        "CRUD",
+        "README"
+      ],
+      "projectExpected": "API persistente.",
+      "projectDoneWhen": [
+        "Restart mantém dados",
+        ".env fora do Git"
+      ]
+    },
+    {
+      "kind": "project",
+      "estimatedMinutes": 180,
+      "example": "UX simples, sem dashboard-card fest.",
+      "demo": "Fluxo criar → aparecer na lista.",
+      "challenge": "Marcar task como done.",
+      "reviewHints": "Clareza > enfeite.",
+      "needToKnow": [
+        "React",
+        "Next"
+      ],
+      "id": "prog-p5",
+      "moduleId": "prog-m5",
+      "sortOrder": 100,
+      "title": "Projeto — Front de tarefas",
+      "what": "Next.js listando e criando tasks na API.",
+      "why": "Fecha o front.",
+      "practice": "Estados de loading/erro/vazio.",
+      "objective": "UI útil contra API real.",
+      "projectGoal": "Cliente web das tasks.",
+      "projectRequirements": [
+        "Next",
+        "API anterior"
+      ],
+      "projectSteps": [
+        "Setup Next",
+        "Lista",
+        "Create",
+        "Done"
+      ],
+      "projectExpected": "App Next funcional.",
+      "projectDoneWhen": [
+        "CRUD visível",
+        "Erros tratados"
+      ]
+    },
+    {
+      "kind": "project",
+      "estimatedMinutes": 180,
+      "example": "Demo gravada de 5 min (opcional).",
+      "demo": "Fluxo completo create/list/done.",
+      "challenge": "Próximos passos: auth ou Hasura — só no papel.",
+      "reviewHints": "Funcionar > perfeito.",
+      "needToKnow": [
+        "Stack completa"
+      ],
+      "id": "prog-p6",
+      "moduleId": "prog-m6",
+      "sortOrder": 100,
+      "title": "Projeto — Capstone da stack",
+      "what": "App full-stack de tarefas (ou notas) com README e riscos documentados.",
+      "why": "Fecha a trilha de Programação.",
+      "practice": "Empacote repo limpo.",
+      "objective": "Artefato de portfolio.",
+      "projectGoal": "Full-stack local sólido.",
+      "projectRequirements": [
+        "API",
+        "Next",
+        "Postgres"
+      ],
+      "projectSteps": [
+        "Integrar",
+        "Higiene",
+        "README",
+        "Riscos"
+      ],
+      "projectExpected": "Repo demonstrável.",
+      "projectDoneWhen": [
+        "E2E ok",
+        "Sem segredos",
+        "README claro"
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "moduleId": "prog-m3",
+      "name": "API local",
+      "detail": "Express na porta 3000."
+    },
+    {
+      "moduleId": "prog-m4",
+      "name": "Postgres local",
+      "detail": "Docker ou instalação nativa."
+    },
+    {
+      "moduleId": "prog-m5",
+      "name": "Next local",
+      "detail": "Front consumindo a API."
+    }
+  ],
+  "tools": []
+}

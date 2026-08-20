@@ -12,10 +12,13 @@ export default async function HomePage() {
   return (
     <div className="space-y-12">
       <section>
-        <p className="text-xs uppercase tracking-wide text-[var(--muted)]">Progresso geral</p>
+        <p className="text-xs uppercase tracking-wide text-[var(--muted)]">
+          {data.track?.title ?? "Trilha"} · Progresso
+        </p>
         <h1 className="mt-2 font-mono text-6xl tracking-tight">{data.percent}%</h1>
         <p className="mt-3 max-w-xl text-sm text-[var(--muted)]">
-          {data.completedCount} concluídos · {data.pendingCount} pendentes · {data.totalTopics} tópicos
+          {data.completedCount} concluídos · {data.pendingCount} pendentes · {data.totalTopics}{" "}
+          tópicos
         </p>
       </section>
 

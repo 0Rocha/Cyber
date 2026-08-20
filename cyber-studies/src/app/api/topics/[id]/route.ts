@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { isTopicUnlocked } from "@/lib/queries";
 import { awardTopicXp } from "@/lib/stats";
 
 type Params = { params: Promise<{ id: string }> };
@@ -18,13 +19,20 @@ export async function PATCH(request: Request, { params }: Params) {
       return NextResponse.json({ error: "Tópico não encontrado." }, { status: 404 });
     }
 
+    if (!(await isTopicUnlocked(id))) {
+      return NextResponse.json(
+        { error: "Conclua o módulo anterior antes de avançar." },
+        { status: 403 },
+      );
+    }
+
     const topic = await prisma.topic.update({
       where: { id },
       data: { status },
     });
 
     if (status === "completed" && current.status !== "completed") {
-      await awardTopicXp();
+      await awardTopicXp(id);
     }
 
     return NextResponse.json({ topic });

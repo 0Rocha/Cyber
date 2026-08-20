@@ -4,6 +4,7 @@ import { Checklist } from "@/components/Checklist";
 import { NotesPanel } from "@/components/NotesPanel";
 import { StatusDot } from "@/components/StatusDot";
 import { StudySessionPanel } from "@/components/StudySessionPanel";
+import { isTopicUnlocked } from "@/lib/queries";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +21,16 @@ function parseList(value: string | null): string[] {
   }
 }
 
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  if (!children) return null;
+  return (
+    <section className="space-y-3">
+      <h2 className="text-sm font-medium">{title}</h2>
+      <div className="max-w-3xl text-sm leading-6">{children}</div>
+    </section>
+  );
+}
+
 export default async function TopicPage({ params }: Params) {
   const { id } = await params;
   const topic = await prisma.topic.findUnique({
@@ -28,6 +39,7 @@ export default async function TopicPage({ params }: Params) {
       module: {
         include: {
           resources: { orderBy: { name: "asc" } },
+          track: true,
         },
       },
       checks: { orderBy: { sortOrder: "asc" } },
@@ -44,13 +56,12 @@ export default async function TopicPage({ params }: Params) {
     notFound();
   }
 
+  const unlocked = await isTopicUnlocked(topic.id);
   const needToKnow = parseList(topic.needToKnow);
   const projectSteps = parseList(topic.projectSteps);
   const doneWhen = parseList(topic.projectDoneWhen);
   const labs = topic.module.resources.filter((item) => item.kind === "lab");
   const tools = topic.module.resources.filter((item) => item.kind === "tool");
-  const weeks = topic.module.resources.filter((item) => item.kind === "week");
-  const exams = topic.module.resources.filter((item) => item.kind === "exam");
   const openSession = topic.sessions[0]
     ? {
         id: topic.sessions[0].id,
@@ -59,10 +70,26 @@ export default async function TopicPage({ params }: Params) {
       }
     : null;
 
+  if (!unlocked) {
+    return (
+      <article className="space-y-6">
+        <h1 className="text-3xl tracking-tight">{topic.title}</h1>
+        <p className="text-sm text-[var(--muted)]">
+          Este tópico está bloqueado. Conclua o módulo anterior em{" "}
+          <Link href="/plan" className="text-[var(--accent)]">
+            Plano
+          </Link>{" "}
+          para liberar a progressão.
+        </p>
+      </article>
+    );
+  }
+
   return (
     <article className="space-y-10">
       <header>
         <p className="text-xs uppercase tracking-wide text-[var(--muted)]">
+          {topic.module.track.title} ·{" "}
           <Link href="/plan" className="hover:text-[var(--text)]">
             {topic.module.title}
           </Link>
@@ -84,36 +111,49 @@ export default async function TopicPage({ params }: Params) {
         openSession={openSession}
       />
 
-      <section className="space-y-3">
-        <h2 className="text-sm font-medium">O que estudar</h2>
-        <p className="max-w-3xl text-sm leading-6">{topic.what}</p>
-      </section>
+      <Section title="1. Conceito">
+        <p>{topic.what}</p>
+      </Section>
 
-      <section className="space-y-3">
-        <h2 className="text-sm font-medium">Por que isso importa</h2>
-        <p className="max-w-3xl text-sm leading-6">{topic.why}</p>
-      </section>
+      <Section title="2. Explicação simples / por que importa">
+        <p>{topic.why}</p>
+      </Section>
 
-      <section className="space-y-3">
-        <h2 className="text-sm font-medium">Objetivo</h2>
-        <p className="max-w-3xl whitespace-pre-wrap text-sm leading-6">{topic.objective}</p>
-      </section>
+      {topic.example ? (
+        <Section title="3. Exemplo">
+          <p className="whitespace-pre-wrap">{topic.example}</p>
+        </Section>
+      ) : null}
+
+      {topic.demo ? (
+        <Section title="4. Demonstração">
+          <p className="whitespace-pre-wrap">{topic.demo}</p>
+        </Section>
+      ) : null}
+
+      <Section title="5. Exercício">
+        <p className="whitespace-pre-wrap">{topic.practice}</p>
+      </Section>
+
+      {topic.challenge ? (
+        <Section title="6. Desafio prático">
+          <p className="whitespace-pre-wrap">{topic.challenge}</p>
+        </Section>
+      ) : null}
+
+      <Section title="Objetivo">
+        <p className="whitespace-pre-wrap">{topic.objective}</p>
+      </Section>
 
       {needToKnow.length > 0 ? (
-        <section className="space-y-3">
-          <h2 className="text-sm font-medium">O que preciso saber</h2>
-          <ul className="max-w-3xl list-disc space-y-1 pl-5 text-sm leading-6">
+        <Section title="O que preciso saber">
+          <ul className="list-disc space-y-1 pl-5">
             {needToKnow.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-        </section>
+        </Section>
       ) : null}
-
-      <section className="space-y-3">
-        <h2 className="text-sm font-medium">Exercício / prática</h2>
-        <p className="max-w-3xl whitespace-pre-wrap text-sm leading-6">{topic.practice}</p>
-      </section>
 
       {topic.kind === "project" ? (
         <section className="space-y-3">
@@ -141,7 +181,10 @@ export default async function TopicPage({ params }: Params) {
       ) : null}
 
       <section className="space-y-3">
-        <h2 className="text-sm font-medium">Checklist</h2>
+        <h2 className="text-sm font-medium">7. Revisão (checklist)</h2>
+        {topic.reviewHints ? (
+          <p className="max-w-3xl text-sm text-[var(--muted)]">{topic.reviewHints}</p>
+        ) : null}
         <Checklist topicId={topic.id} checks={topic.checks} />
       </section>
 
@@ -168,31 +211,6 @@ export default async function TopicPage({ params }: Params) {
           </ul>
         )}
       </section>
-
-      {exams.length > 0 ? (
-        <section className="space-y-3">
-          <h2 className="text-sm font-medium">Avaliação do módulo</h2>
-          {exams.map((exam) => (
-            <p key={exam.id} className="max-w-3xl whitespace-pre-wrap text-sm text-[var(--muted)]">
-              {exam.detail}
-            </p>
-          ))}
-        </section>
-      ) : null}
-
-      {weeks.length > 0 ? (
-        <details className="max-w-3xl">
-          <summary className="cursor-pointer text-sm font-medium">Cronograma do módulo</summary>
-          <ul className="mt-3 space-y-3 text-sm text-[var(--muted)]">
-            {weeks.map((week) => (
-              <li key={week.id}>
-                <p className="text-[var(--text)]">{week.name}</p>
-                <p className="whitespace-pre-wrap">{week.detail}</p>
-              </li>
-            ))}
-          </ul>
-        </details>
-      ) : null}
 
       <NotesPanel
         topicId={topic.id}

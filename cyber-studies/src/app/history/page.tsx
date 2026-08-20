@@ -1,12 +1,29 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { formatDuration, formatHours, statusLabel } from "@/lib/progress";
+import { getActiveTrackSlug } from "@/lib/track";
 
 export const dynamic = "force-dynamic";
 
 export default async function HistoryPage() {
+  const slug = await getActiveTrackSlug();
+  const track = await prisma.track.findUnique({ where: { slug } });
+  if (!track) {
+    return (
+      <div className="space-y-4">
+        <h1 className="text-2xl">Histórico</h1>
+        <p className="text-sm text-[var(--muted)]">Trilha não encontrada. Rode o seed.</p>
+      </div>
+    );
+  }
+
+  const where = {
+    topic: { module: { trackId: track.id } },
+  };
+
   const [sessions, totals] = await Promise.all([
     prisma.studySession.findMany({
+      where,
       orderBy: { startedAt: "desc" },
       include: {
         topic: {
@@ -18,7 +35,7 @@ export default async function HistoryPage() {
       },
     }),
     prisma.studySession.aggregate({
-      where: { status: "completed" },
+      where: { ...where, status: "completed" },
       _sum: { durationSec: true },
     }),
   ]);
@@ -30,7 +47,9 @@ export default async function HistoryPage() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl tracking-tight">Histórico</h1>
-          <p className="mt-2 text-sm text-[var(--muted)]">Sessões registradas neste plano.</p>
+          <p className="mt-2 text-sm text-[var(--muted)]">
+            Sessões da trilha {track?.title ?? slug}.
+          </p>
         </div>
         <p className="font-mono text-sm text-[var(--muted)]">
           Total {formatHours(studiedSeconds)}
@@ -39,12 +58,15 @@ export default async function HistoryPage() {
 
       {sessions.length === 0 ? (
         <p className="text-sm text-[var(--muted)]">
-          Nenhuma sessão. Abra um tópico e inicie o estudo.
+          Nenhuma sessão nesta trilha. Abra um tópico e inicie o estudo.
         </p>
       ) : (
         <ul className="divide-y divide-[var(--line)] border-t border-[var(--line)]">
           {sessions.map((session) => (
-            <li key={session.id} className="grid grid-cols-[7rem_1fr_auto] items-center gap-4 py-3 text-sm">
+            <li
+              key={session.id}
+              className="grid grid-cols-[7rem_1fr_auto] items-center gap-4 py-3 text-sm"
+            >
               <span className="font-mono text-[var(--muted)]">
                 {session.startedAt.toLocaleDateString("pt-BR")}
               </span>

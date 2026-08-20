@@ -7,39 +7,58 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Module {
-  id          String     @id
-  sortOrder   Int
+model Track {
+  id          String      @id
+  slug        String      @unique
   title       String
   description String
-  weeks       String
-  hours       Int
-  topics      Topic[]
-  resources   Resource[]
+  sortOrder   Int
+  modules     Module[]
+  stats       UserStats[]
+}
+
+model Module {
+  id                   String     @id
+  trackId              String
+  track                Track      @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  sortOrder            Int
+  title                String
+  description          String
+  weeks                String
+  hours                Int
+  prerequisiteModuleId String?
+  prerequisite         Module?    @relation("ModulePrereq", fields: [prerequisiteModuleId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  dependents           Module[]   @relation("ModulePrereq")
+  topics               Topic[]
+  resources            Resource[]
 }
 
 model Topic {
-  id                    String         @id
-  moduleId              String
-  module                Module         @relation(fields: [moduleId], references: [id], onDelete: Cascade)
-  sortOrder             Int
-  kind                  String
-  title                 String
-  what                  String
-  why                   String
-  needToKnow            String
-  practice              String
-  objective             String
-  estimatedMinutes      Int
-  projectGoal           String?
-  projectRequirements   String?
-  projectSteps          String?
-  projectExpected       String?
-  projectDoneWhen       String?
-  status                String         @default("pending")
-  checks                TopicCheck[]
-  sessions              StudySession[]
-  notes                 Note[]
+  id                  String         @id
+  moduleId            String
+  module              Module         @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  sortOrder           Int
+  kind                String
+  title               String
+  what                String
+  why                 String
+  example             String         @default("")
+  demo                String         @default("")
+  practice            String
+  challenge           String         @default("")
+  reviewHints         String         @default("")
+  needToKnow          String
+  objective           String
+  estimatedMinutes    Int
+  projectGoal         String?
+  projectRequirements String?
+  projectSteps        String?
+  projectExpected     String?
+  projectDoneWhen     String?
+  status              String         @default("pending")
+  checks              TopicCheck[]
+  sessions            StudySession[]
+  notes               Note[]
 }
 
 model TopicCheck {
@@ -84,8 +103,12 @@ model Note {
 }
 
 model UserStats {
-  id            String  @id @default("local")
+  id            String  @id
+  trackId       String
+  track         Track   @relation(fields: [trackId], references: [id], onDelete: Cascade)
   xp            Int     @default(0)
   streak        Int     @default(0)
   lastStudyDate String?
+
+  @@unique([trackId])
 }

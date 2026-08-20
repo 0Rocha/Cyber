@@ -4,6 +4,7 @@ import { statusLabel } from "@/lib/progress";
 const TONE: Record<string, string> = {
   pending: "bg-[var(--muted)]",
   not_started: "bg-[var(--muted)]",
+  locked: "bg-[var(--muted)]",
   in_progress: "bg-[var(--accent)]",
   completed: "bg-[var(--ok)]",
 };
